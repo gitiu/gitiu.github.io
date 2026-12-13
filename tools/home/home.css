@@ -5,7 +5,8 @@ main {display:grid;grid-template-columns:minmax(0,1fr) 29%;column-gap:6%;align-i
 h1 {font:400 min(6.6vw,77px)/1.28 var(--serif);font-size:6.95cqw;letter-spacing:.045em}
 .slogan-text {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .autograph {display:block;width:7.6em;height:auto}
-.stats {display:flex;align-items:center;margin:clamp(16px,2.3vw,30px) 0 0 4px}
+.stats {display:flex;align-items:center;justify-content:center;margin-top:clamp(16px,2.3vw,30px)}
+.stats a {position:relative;z-index:1}
 .stats a,.stats time {font:13px/1.2 var(--serif);color:var(--muted);letter-spacing:.07em}
 .stats a:hover {color:var(--accent)}
 .stats b {font:italic 23px/1 Georgia;letter-spacing:0;color:var(--accent);margin-right:3px}
@@ -31,13 +32,13 @@ time,.gitiu-label-date {font:13px system-ui;letter-spacing:.04em;color:var(--mut
 @media(max-width:760px){
   main {display:block}
   .cover {aspect-ratio:1.10;margin:15px 0 26px;align-items:start;background:linear-gradient(var(--paper) 20%,var(--sky))}
-  .intro {margin:6% 0 0 6%}
+  .intro {margin:6% auto 0}
   .veil {stop-opacity:.51}
   .lake {inset:auto 0 0 auto;width:170%;height:auto;mask-image:linear-gradient(transparent,#000 19%)}
   h1 {font-size:10.5vw;font-size:12.35cqw}
   .autograph {width:7.2em}
   .autograph .ink {stroke-width:19}
-  .stats {margin:3.5vw 0 0 2px}
+  .stats {margin-top:3.5vw}
   .stats a,.stats time {font-size:12px}
   .stats b {font-size:clamp(17px,4.8vw,23px);margin:0}
   .stats :is(a,time)+* {padding-left:11px;margin-left:11px}
@@ -47,11 +48,7 @@ time,.gitiu-label-date {font:13px system-ui;letter-spacing:.04em;color:var(--mut
   aside {margin-top:26px}
   .gitiu-quick-card p {margin:16px 0 8px;font-size:21px}
 }
-#motion {position:absolute;bottom:7px;right:7px;width:44px;height:44px;color:#fff7e7;padding:0;opacity:.8}
-#motion svg {width:28px;height:28px;padding:5px;border:1px solid #fff9;border-radius:50%;vertical-align:middle;fill:currentColor;background:#172d3460}
-#motion:hover {opacity:1}
-#motion path+path,.still #motion path:first-child {display:none}
-.still #motion path+path {display:block}
+#motion {position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;outline-offset:-4px;-webkit-tap-highlight-color:transparent}
 .starlight {opacity:0}
 :is([data-color-mode=dark],[data-color-mode=auto][data-gitiu-system-dark=true]) .starlight {opacity:.85}
 .dusk {animation:sunset 27s ease-in-out infinite alternate}
@@ -89,5 +86,4 @@ time,.gitiu-label-date {font:13px system-ui;letter-spacing:.04em;color:var(--mut
 @keyframes watch {0%,27%,57%,100% {transform:rotate(0)} 36%,46% {transform:rotate(-10deg)} 75%,81% {transform:rotate(6deg)}}
 @keyframes swish {0%,100% {d:path("M925 298C950 301 967 290 961 273")} 47% {d:path("M925 298C947 301 983 281 982 299")} 72% {d:path("M925 298C958 300 977 277 971 271")}}
 @media(prefers-reduced-motion:reduce){.lake * {animation:none!important} #motion {display:none}}
-@media(max-width:480px){#motion {bottom:0;right:0}#motion svg {width:24px;height:24px}}
 @media(max-width:360px){.cover {aspect-ratio:1.04}.stats :is(a,time)+* {padding-left:7px;margin-left:7px}}

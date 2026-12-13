@@ -2,8 +2,8 @@ body {max-width:988px;padding:24px 36px;overflow-wrap:anywhere}
 button,input {font:inherit;color:inherit}
 button {background:none;border:0}
 .gitiu-control {border-radius:11px;min-height:44px;padding:0 16px;font-size:14px}
-#header,#header nav,.heading,#footer,.byline {display:flex;align-items:center}
-#header,#footer,.heading {justify-content:space-between}
+#header,#header nav,.heading,.byline {display:flex;align-items:center}
+#header,.heading {justify-content:space-between}
 #header {border-bottom:1px solid var(--line);padding-bottom:18px}
 #header nav {gap:clamp(16px,3vw,36px)}
 #header a {display:grid;align-items:center;min-height:44px}
@@ -11,13 +11,13 @@ button {background:none;border:0}
 #header a[aria-current] {text-decoration:underline;text-underline-offset:9px}
 #theme {width:44px;padding:0}
 #theme svg {width:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
-#footer {margin-top:24px;padding:22px 0 8px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+#footer {margin-top:24px;padding:22px 0 8px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:center}
 @media(max-width:700px){
   body {padding:14px 20px 20px}
   #header {padding-bottom:10px}
   #header nav {font-size:14px;gap:clamp(9px,3vw,18px)}
   #buttonHome .gitiu-brand-logo {width:22vw;height:auto}
   #theme {margin:0 -9px 0 -6px}
-  #footer {display:block;text-align:center;line-height:2}
+  #footer {line-height:2}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none}}

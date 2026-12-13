@@ -157,13 +157,18 @@ aria-label="文章目录" aria-controls="chapters">目录</button><nav id="chapt
 {comments}{extras}'''
 
 
+def copyright_footer(source):
+    # Keep only the copyright line, including its year and home link.
+    line = re.search(r'<div id="footer1">.*?</div>', source, re.S)[0]
+    line = line.replace('href="https://www.gitiu.com"', 'href="/"')
+    return f'<footer id="footer">{line}</footer>'
+
+
 def render(path, kind, posts, timeline, bootstrap):
     source = path.read_text(encoding="utf-8")
     head = source.split("</head>", 1)[0]
     # Keep complete multiline descriptions, including quoted angle brackets.
     metadata = "\n".join(re.findall(r'''<meta\b(?:[^>"']|"[^"]*"|'[^']*')*>|<title>.*?</title>|<link\b[^>]*rel=["'](?:icon|canonical|alternate)["'][^>]*>''', head, re.I | re.S))
-    footer = re.search(r'<div id="footer1">.*?<div id="footer2">.*?</div>', source, re.S)[0]
-    footer = re.sub(r'<span id="runday">.*?</span>', '', footer).replace('href="https://www.gitiu.com"', 'href="/"')
     scripts = [asset("../home/home.js")]
     styles = [asset("base.css"), asset("journal.css"), asset("heading.css")]
     headings = {"tag": ("文章归档", "Archive"), "talk": ("说说", "Notes"),
@@ -208,7 +213,7 @@ def render(path, kind, posts, timeline, bootstrap):
 <div class="heading"><div><span>{caption}</span><h1 class="postTitle">{title}</h1></div>{illustration}</div>
 {content}
 </main>
-<div id="footer">{footer}</div>
+{copyright_footer(source)}
 <script type="module">
 {chr(10).join(scripts)}
 </script>

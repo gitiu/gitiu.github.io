@@ -2,7 +2,7 @@ const scenery = document.querySelector('.cover');
 const motion = document.querySelector('#motion');
 function setStill(still) {
   scenery.classList.toggle('still', still);
-  motion.setAttribute('aria-label', motion.title = still ? '播放风景动画' : '暂停风景动画');
+  motion.setAttribute('aria-label', still ? '播放风景动画' : '暂停风景动画');
 }
 try { setStill(localStorage.getItem('journal-still') === '1'); } catch {}
 motion.hidden = false;

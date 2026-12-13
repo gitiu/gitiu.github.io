@@ -1,4 +1,3 @@
-import base64
 import json
 import re
 from datetime import datetime
@@ -119,11 +118,11 @@ def render_home(page, config, posts, page_posts, index):
         return journal.asset("../home/" + name)
 
     headline = escape(config["subTitle"])
-    if headline.endswith("！"):
-        headline = headline[:-1] + '<span>！</span>'
-    # Inline only the seven characters used in the original slogan.
-    fonts = ROOT / "tools" / "home" / "fonts"
-    font = base64.b64encode((fonts / "zcool-xiaowei-heading.woff2").read_bytes()).decode("ascii")
+    # The drawing represents this exact phrase. Keep the actual heading readable
+    # by assistive technology and fall back to plain text for any future slogan.
+    if headline == "我的生活际遇！":
+        drawing = asset("autograph.svg").replace("\n", "")
+        headline = f'<span class="slogan-text">{headline}</span>{drawing}'
     html = f'''<!DOCTYPE html>
 <html lang="zh-CN" data-color-mode="light">
 <head>
@@ -131,8 +130,6 @@ def render_home(page, config, posts, page_posts, index):
 <style>
 {journal.asset("base.css")}
 {journal.asset("journal.css")}
-/* ZCOOL XiaoWei — SIL OFL 1.1, see /fonts/ZCOOLXiaoWei-OFL.txt */
-@font-face{{font-family:"ZCOOL XiaoWei";src:url(data:font/woff2;base64,{font}) format("woff2");font-display:swap;unicode-range:U+6211,U+6D3B,U+751F,U+7684,U+9047,U+9645,U+FF01}}
 {asset("home.css")}
 </style>
 </head>
@@ -254,8 +251,6 @@ def update_versions_everywhere():
 
 
 def main():
-    (DOCS / "fonts").mkdir(exist_ok=True)
-    (DOCS / "fonts/ZCOOLXiaoWei-OFL.txt").write_bytes((ROOT / "tools/home/fonts/OFL.txt").read_bytes())
     config = read_json(ROOT / "config.json")
     meta = read_json(DOCS / "gitiu-post-meta.json")
     posts = ordered_posts(meta)

@@ -94,15 +94,12 @@ def post_item(post):
 
 
 def render_home(page, config, posts, page_posts, index):
-    # Retain Gmeek's SEO metadata and filing links, without its hidden header,
+    # Retain Gmeek's SEO metadata and copyright, without its hidden header,
     # Primer stylesheet or scripts that depend on the replaced navigation.
     source = page.read_text(encoding="utf-8")
     head = source.split("</head>", 1)[0]
     metadata = re.findall(r'<meta\b[^>]*>|<title>.*?</title>|<link\b[^>]*rel=["\'](?:icon|canonical|alternate)["\'][^>]*>', head, re.I)
     metadata = "\n".join(metadata)
-    footer = source.split('<div id="footer">', 1)[1].split('<script', 1)[0].strip()
-    footer = re.sub(r'<span id="runday">.*?</span>', '', footer)
-    footer = footer.replace('href="https://www.gitiu.com"', 'href="index.html"')
     articles = [post for post in page_posts if "说说" not in post.get("labels", [])][:4]
     talk = next((post for post in posts if "说说" in post.get("labels", [])), posts[0])
     article_count = sum("文章" in post.get("labels", []) for post in posts)
@@ -145,7 +142,7 @@ def render_home(page, config, posts, page_posts, index):
       <div class="stats"><a href="/tag.html#文章"><b>{article_count}</b> 篇文章</a><a href="/talk.html"><b>{notes}</b> 则说说</a>{timeline}</div>
     </div>
     {asset("lake.svg")}
-    <button id="motion" hidden aria-label="暂停风景动画" title="暂停风景动画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3Z"/><path d="M7 4v16l13-8Z"/></svg></button>
+    <button id="motion" type="button" hidden aria-label="暂停风景动画"></button>
   </section>
   <section class="journal">
     <header><h2>{"最近更新" if not index else "往期文章"}</h2><a href="tag.html#文章">全部文章 ↗</a></header>
@@ -161,14 +158,14 @@ def render_home(page, config, posts, page_posts, index):
     <a class="gitiu-control" href="rss.xml"><svg viewBox="0 0 24 24"><circle cx="5" cy="19" r="1"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>RSS 订阅</a>
   </div></aside>
 </main>
-<div id="footer">{footer}
+{journal.copyright_footer(source)}
 <script>
 (() => {{
 {asset("home.js")}
 {asset("days.js")}
 {asset("motion.js")}
 }})();
-</script></div>
+</script>
 </body>
 </html>
 '''

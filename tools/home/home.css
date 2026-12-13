@@ -1,0 +1,42 @@
+body {max-width:1136px}
+main {display:grid;grid-template-columns:minmax(0,1fr) 29%;column-gap:6%;align-items:start}
+.cover {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin:30px 0 34px;background:var(--paper);border-radius:18px;overflow:hidden}
+.intro {padding:26px 0 26px 5%;position:relative;z-index:1;white-space:nowrap}
+.kicker {font:italic 21px Georgia;color:var(--accent)}
+h1 {font:700 clamp(32px,4vw,48px)/1.35 var(--serif);margin:14px 0 26px;letter-spacing:.12em}
+.stats {display:flex;gap:16px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stats b {font-weight:500}
+.lake {width:51%;margin:-2% 0 -1% -6%;mask-image:linear-gradient(90deg,transparent,#000 32%)}
+.journal header,aside header,.extras,.gitiu-post-meta {display:flex;align-items:center;justify-content:space-between}
+.journal header,aside header {font-size:13px;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:12px}
+.journal h2,aside header span:first-child {font:600 16px/2 system-ui;letter-spacing:.12em;color:var(--ink)}
+.journal header a {line-height:44px;margin:-6px 0}
+.gitiu-post-item {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:22px 0;overflow-wrap:anywhere}
+.gitiu-post-item+.gitiu-post-item {border-top:1px solid var(--line)}
+.gitiu-post-item h2 {font:700 clamp(21px,2vw,25px)/1.4 var(--serif);letter-spacing:.04em}
+.gitiu-post-item p {color:var(--muted);margin-top:8px;font-size:14px;line-height:1.9}
+.gitiu-post-meta {align-self:start;flex-direction:column-reverse;align-items:end;gap:10px;font-size:12px;color:var(--accent);padding-top:6px}
+time,.gitiu-label-date {font:13px system-ui;letter-spacing:.04em;color:var(--muted)}
+.gitiu-quick-card {display:block;overflow-wrap:anywhere}
+.gitiu-quick-card p {margin:32px 0 14px;font:24px/1.65 var(--serif)}
+.extras {margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+.extras a {padding:0;display:flex;gap:9px;align-items:center;color:var(--muted)}
+.extras svg {width:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.extras a:hover {color:var(--accent)}
+@media(max-width:960px){.since {display:none}}
+@media(max-width:760px){
+  main {display:block}
+  .cover {margin:18px 0 24px}
+  .kicker {font-size:clamp(14px,3.6vw,19px)}
+  h1 {font-size:5.2vw;letter-spacing:.05em;margin:6px 0 12px}
+  .stats {font-size:12px;gap:12px}
+  .intro {width:43%;padding:18px 0 18px 5%}
+  .stats>span:nth-child(2) {display:none}
+  .lake {width:57%;margin-left:-10%;align-self:end}
+  .gitiu-post-item {display:block;padding:17px 0}
+  .gitiu-post-item p {margin:6px 0}
+  .gitiu-post-meta {flex-direction:row-reverse;justify-content:flex-end;gap:12px}
+  aside {margin-top:26px}
+  .gitiu-quick-card p {margin:16px 0 8px;font-size:21px}
+}
+@media(max-width:360px){.stats {font-size:11px;gap:6px}}

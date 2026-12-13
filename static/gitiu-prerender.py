@@ -3,20 +3,16 @@ import re
 from datetime import datetime
 from html import escape
 from pathlib import Path
+import sys
 
 
 BENTO_VERSION = "20260910m"
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 
-ICON_PATHS = {
-    "about": "M10.561 8.073a6.005 6.005 0 0 1 3.432 5.142.75.75 0 1 1-1.498.07 4.5 4.5 0 0 0-8.99 0 .75.75 0 0 1-1.498-.07 6.004 6.004 0 0 1 3.431-5.142 3.999 3.999 0 1 1 5.123 0ZM10.5 5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z",
-    "link": "m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z",
-    "post": "M0 3.75C0 2.784.784 2 1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25Zm1.75-.25a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25ZM3.5 6.25a.75.75 0 0 1 .75-.75h7a.75.75 0 0 1 0 1.5h-7a.75.75 0 0 1-.75-.75Zm.75 2.25h4a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1 0-1.5Z",
-    "rss": "M2.002 2.725a.75.75 0 0 1 .797-.699C8.79 2.42 13.58 7.21 13.974 13.201a.75.75 0 0 1-1.497.098 10.502 10.502 0 0 0-9.776-9.776.747.747 0 0 1-.7-.798ZM2.84 7.05h-.002a7.002 7.002 0 0 1 6.113 6.111.75.75 0 0 1-1.49.178 5.503 5.503 0 0 0-4.8-4.8.75.75 0 0 1 .179-1.489ZM2 13a1 1 0 1 1 2 0 1 1 0 0 1-2 0Z",
-    "search": "M15.7 13.3l-3.81-3.83A5.93 5.93 0 0 0 13 6c0-3.31-2.69-6-6-6S1 2.69 1 6s2.69 6 6 6c1.3 0 2.48-.41 3.47-1.11l3.83 3.81c.19.2.45.3.7.3.25 0 .52-.09.7-.3a.996.996 0 0 0 0-1.41v.01zM7 10.7c-2.59 0-4.7-2.11-4.7-4.7 0-2.59 2.11-4.7 4.7-4.7 2.59 0 4.7 2.11 4.7 4.7 0 2.59-2.11 4.7-4.7 4.7z",
-    "sun": "M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z",
-}
+HOME = ROOT / "tools" / "home"
+sys.path.insert(0, str(ROOT / "tools"))
+from journal import pages as journal
 
 
 def read_json(path):
@@ -60,18 +56,6 @@ def quote_from(post):
     return preferred[:24] + "..." if len(preferred) > 24 else preferred
 
 
-def svg(icon):
-    return f'<svg class="octicon" width="16" height="16" aria-hidden="true"><path d="{ICON_PATHS.get(icon, "")}"></path></svg>'
-
-
-def pill(href, text, icon):
-    return f'<a class="gitiu-link-pill gitiu-link-{icon}" href="{escape(href)}">{svg(icon)}<span>{escape(text)}</span></a>'
-
-
-def icon_button(href, title, icon, extra=""):
-    return f'<a class="gitiu-icon-button" href="{escape(href)}" title="{escape(title)}" {extra}>{svg(icon)}</a>'
-
-
 def label_kind(text):
     if text == "说说":
         return "talk"
@@ -83,7 +67,7 @@ def label_kind(text):
 
 
 def label(text, kind):
-    return f'<span class="Label gitiu-soft-label gitiu-label-{kind}">{escape(str(text))}</span>'
+    return f'<span class="gitiu-label-{kind}">{escape(str(text))}</span>'
 
 
 def post_meta(post):
@@ -110,93 +94,85 @@ def post_item(post):
       </a>'''
 
 
-def profile_card(config, posts):
+def render_home(page, config, posts, page_posts, index):
+    # Retain Gmeek's SEO metadata and filing links, without its hidden header,
+    # Primer stylesheet or scripts that depend on the replaced navigation.
+    source = page.read_text(encoding="utf-8")
+    head = source.split("</head>", 1)[0]
+    metadata = re.findall(r'<meta\b[^>]*>|<title>.*?</title>|<link\b[^>]*rel=["\'](?:icon|canonical|alternate)["\'][^>]*>', head, re.I)
+    metadata = "\n".join(metadata)
+    footer = source.split('<div id="footer">', 1)[1].split('<script', 1)[0].strip()
+    footer = re.sub(r'<span id="runday">.*?</span>', '', footer)
+    footer = footer.replace('href="https://www.gitiu.com"', 'href="index.html"')
+    articles = [post for post in page_posts if "说说" not in post.get("labels", [])][:4]
+    talk = next((post for post in posts if "说说" in post.get("labels", [])), posts[0])
     comments = sum(int(post.get("commentNum") or 0) for post in posts)
+    timeline = ""
     try:
         start = datetime.strptime(config.get("startSite", "10/24/2019"), "%m/%d/%Y")
-        run_days = (datetime.now() - start).days
-        start_label = start.strftime("%Y.%m.%d")
+        timeline = f'<time class="since" datetime="{start.date()}">始于 {start:%Y.%m.%d}</time><span>第 <b id="days">{(datetime.now()-start).days}</b> 天</span>'
     except ValueError:
-        run_days = 0
-        start_label = "—"
-    title = escape(config.get("title", "Gitiu's Blog"))
-    return f'''
-    <article class="gitiu-card gitiu-profile-card">
-      <div class="gitiu-profile-top">
-        <div>
-          <h1><a class="gitiu-brand-link" href="index.html"><img class="gitiu-brand-logo" src="/logos/gitiu-cat.svg" width="240" height="72" alt="{title}"></a></h1>
-          <span class="gitiu-brand-subtitle"><img class="gitiu-slogan-art" src="/logos/gitiu-slogan.svg" width="240" height="40" alt="我的生活际遇"></span>
-        </div>
-      </div>
-      <div class="gitiu-notebook" aria-label="博客记录摘要">
-        <div class="gitiu-notebook-counts">
-          <div class="gitiu-notebook-entry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l5 5M4 20l5-1L20 8a2.8 2.8 0 0 0-4-4L5 15l-1 5ZM13 20h7"/></svg><strong>{len(posts)}</strong><span>条记录</span></div>
-          <div class="gitiu-notebook-entry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H5l-3 3V11a9 9 0 0 1 18 0Z"/><path d="M7 10h8M7 14h5"/></svg><strong>{comments}</strong><span>条评论</span></div>
-        </div>
-        <div class="gitiu-notebook-time" aria-label="建站于 {start_label}，至今 {run_days} 天">
-          <span class="gitiu-notebook-thread" aria-hidden="true"></span>
-          <span class="gitiu-notebook-since"><span>始于</span> {start_label}</span>
-          <span class="gitiu-notebook-today"><span class="gitiu-notebook-day-prefix">第 </span><strong>{run_days}</strong> 天</span>
-        </div>
-      </div>
-      <div class="gitiu-profile-links" role="navigation" aria-label="探索博客">
-        <div class="gitiu-links">
-          {pill("about.html", "关于", "about")}
-          {pill("tag.html", "归档", "post")}
-          {pill("link.html", "友链", "link")}
-          {pill("rss.xml", "RSS", "rss")}
-        </div>
-      </div>
-    </article>'''
+        pass
 
+    def asset(name):
+        return (HOME / name).read_text(encoding="utf-8").strip()
 
-def post_card(page_posts):
-    article_posts = [post for post in page_posts if "说说" not in post.get("labels", [])][:4]
-    items = "".join(post_item(post) for post in article_posts)
-    return f'''
-    <article class="gitiu-card gitiu-post-card">
-      <div class="gitiu-card-head">
-        <span>最近更新</span>
-        <div class="icon-row">
-          {icon_button("tag.html", "搜索", "search")}
-          {icon_button("javascript:void(0)", "切换主题", "sun", 'onclick="modeSwitch(); return false;"')}
-        </div>
-      </div>
-      <div class="gitiu-post-list">{items}</div>
-      <div class="gitiu-pagination">
-        <span>显示最新 {len(article_posts)} 篇</span>
-        <a class="gitiu-more" href="tag.html#文章">全部文章</a>
-      </div>
-    </article>'''
-
-
-def quote_card(posts):
-    talk = next((post for post in posts if "说说" in post.get("labels", [])), posts[0])
-    quote = escape(quote_from(talk))
-    return f'''
-    <a class="gitiu-card gitiu-quick-card" href="talk.html">
-      <div class="gitiu-card-head"><span>说说看板</span><span class="Label" style="background-color:#fde8f5;color:#9d2b72">时间线</span></div>
-      <p class="gitiu-quote">“{quote}”</p>
-      <span class="gitiu-card-subtle gitiu-quote-more">全部动态 →</span>
-    </a>'''
-
-
-def home_content(config, all_posts, page_posts):
-    return f'''
-<div id="content">
-  <section class="gitiu-bento-grid">
-    {profile_card(config, all_posts)}
-    {post_card(page_posts)}
-    {quote_card(all_posts)}
+    html = f'''<!DOCTYPE html>
+<html lang="zh-CN" data-color-mode="light">
+<head>
+{metadata}
+<style>
+{journal.asset("base.css")}
+{journal.asset("journal.css")}
+{asset("home.css")}
+</style>
+</head>
+<body class="gitiu-home">
+<header id="header">
+<a href="/" id="buttonHome" aria-label="首页">{journal.brand()}</a>
+<nav aria-label="探索博客"><a href="/tag.html">归档</a><a href="/talk.html">说说</a><a href="/link.html">友链</a><a href="/about.html">关于</a>{journal.asset("theme.html")}</nav>
+</header>
+<main id="content" class="gitiu-bento-grid">
+  <section class="cover">
+    <div class="intro">
+      <span class="kicker">Gitiu’s Journal</span>
+      <h1>{escape(config.get("subTitle", "我的生活际遇").rstrip("！!"))}</h1>
+      <div class="stats"><span>{len(posts)} 条记录</span><span>{comments} 条评论</span>{timeline}</div>
+    </div>
+    {asset("lake.svg")}
   </section>
-</div>'''
+  <section class="journal">
+    <header><h2>{"最近更新" if not index else "往期文章"}</h2><a href="tag.html#文章">全部文章 ↗</a></header>
+    <div class="gitiu-post-list">{"".join(post_item(post) for post in articles)}</div>
+  </section>
+  <aside><a class="gitiu-quick-card" href="talk.html">
+    <header><span>最新说说</span><span>全部动态 ↗</span></header>
+    <p>“{escape(quote_from(talk))}”</p>
+    <time>{escape(talk.get("createdDate", ""))}</time>
+  </a>
+  <div class="extras">
+    <a class="gitiu-control" href="tag.html?search" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>搜索文章</a>
+    <a class="gitiu-control" href="rss.xml"><svg viewBox="0 0 24 24"><circle cx="5" cy="19" r="1"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>RSS 订阅</a>
+  </div></aside>
+</main>
+<div id="footer">{footer}
+<script>
+(() => {{
+{asset("home.js")}
+{asset("days.js")}
+}})();
+</script></div>
+</body>
+</html>
+'''
+    page.write_text(inject_theme_bootstrap(html, home=True), encoding="utf-8")
 
 
 def talk_item(post):
     date = post.get("createdDate", "")
     month_day = date[5:].replace("-", ".") or "—"
     return f'''
-      <a class="gitiu-talk-item" href="{escape(post.get("postUrl", "#"))}">
+      <a class="gitiu-talk-item" href="/{escape(post["postUrl"].lstrip("/"))}">
         <time class="gitiu-talk-date" datetime="{escape(date)}">{escape(month_day)}</time>
         <div class="gitiu-talk-body">
           <h3>{escape(post.get("postTitle", "未命名说说"))}</h3>
@@ -216,38 +192,12 @@ def talk_content(posts):
         f'<div class="gitiu-talk-list">{"".join(talk_item(post) for post in items)}</div></section>'
         for year, items in years.items()
     )
-    return f'''
-<div id="content">
-  <section class="gitiu-talk-board">
-    <div class="gitiu-talk-head">
-      <div>
-        <span class="gitiu-card-subtle">{len(talks)} 条动态 · 按时间收藏</span>
-        <h1>说说<span class="gitiu-talk-title-dot">.</span></h1>
-        <p>生活里的小事，随手记下来。</p>
-      </div>
-      <a class="gitiu-link-pill" href="index.html">返回首页</a>
-    </div>
-    {groups}
-  </section>
-</div>'''
+    return groups
 
 
-def set_body_class(html, class_name):
-    def replace(match):
-        attrs = re.sub(r'\s+class="[^"]*"', "", match.group(1))
-        return f'<body class="{class_name}"{attrs}>'
-
-    return re.sub(r"<body([^>]*)>", replace, html, count=1)
-
-
-def replace_content(html, content):
-    pattern = re.compile(r'<div id="content">.*?(?=\n\s*<div id="footer">)', re.DOTALL)
-    return pattern.sub(content, html, count=1)
-
-
-def inject_theme_bootstrap(text):
+def inject_theme_bootstrap(text, *, home=False):
     # Resolve stored/system theme before any blocking stylesheet or body paint.
-    if "gitiu-bento.css" not in text:
+    if not home and "gitiu-bento.css" not in text:
         return text
     text = re.sub(r"\s*<!-- gitiu-theme-start -->.*?<!-- gitiu-theme-end -->\s*", "", text, flags=re.DOTALL)
     bootstrap = """<!-- gitiu-theme-start -->
@@ -261,21 +211,14 @@ def inject_theme_bootstrap(text):
         return text
     charset = re.search(r"<meta[^>]*(?:charset|http-equiv=[\"']content-type)[^>]*>", text[head.end():], re.IGNORECASE)
     pos = head.end() + charset.end() if charset else head.end()
+    if home:
+        text = text.replace('rel="icon" href="/cat.svg"', 'rel="icon" href="/logos/mark.svg"')
     return text[:pos] + "\n" + bootstrap + text[pos:]
 
 
 def update_asset_versions(text):
     text = re.sub(r"gitiu-bento\.(css|js)\?v=[A-Za-z0-9_-]+", rf"gitiu-bento.\1?v={BENTO_VERSION}", text)
     return re.sub(r"/plugins/lightbox\.js(?:\?v=[A-Za-z0-9_-]+)?", f"/plugins/lightbox.js?v={BENTO_VERSION}", text)
-
-
-def write_page(path, content, body_class):
-    if not path.exists():
-        return
-    html = update_asset_versions(path.read_text(encoding="utf-8"))
-    html = replace_content(html, content)
-    html = set_body_class(html, body_class)
-    path.write_text(html, encoding="utf-8")
 
 
 def update_versions_everywhere():
@@ -305,14 +248,23 @@ def main():
     meta = read_json(DOCS / "gitiu-post-meta.json")
     posts = ordered_posts(meta)
     page_size = int(config.get("onePageListNum", 10))
-    pages = [DOCS / "index.html"] + sorted(DOCS.glob("page*.html"))
+    pages = [DOCS / "index.html"] + sorted(DOCS.glob("page[0-9]*.html"), key=lambda page: int(page.stem[4:]))
     for index, page in enumerate(pages):
         page_posts = posts[index * page_size : (index + 1) * page_size]
         if page_posts:
-            write_page(page, home_content(config, posts, page_posts), "gitiu-home")
+            render_home(page, config, posts, page_posts, index)
+    timeline = talk_content(posts)
     for page in [DOCS / "talk.html", DOCS / "pages" / "talk.html", ROOT / "static" / "pages" / "talk.html"]:
-        write_page(page, talk_content(posts), "gitiu-talk-page")
+        if page.exists():
+            journal.render(page, "talk", posts, timeline, inject_theme_bootstrap)
+    for kind in ["link", "about", "tag"]:
+        page = DOCS / f"{kind}.html"
+        if page.exists():
+            journal.render(page, kind, posts, timeline, inject_theme_bootstrap)
+    for page in sorted((DOCS / "post").glob("*.html")):
+        journal.render(page, "post", posts, timeline, inject_theme_bootstrap)
     update_versions_everywhere()
+    journal.build_cache(DOCS)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,53 @@
+/* Photo viewer lives in the native top layer, independent of article/card styles. */
+dialog.gitiu-viewer { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: #17191d; color: #dedfe3; color-scheme: dark; overflow: hidden; overscroll-behavior: contain; font-family: inherit; }
+dialog.gitiu-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+dialog.gitiu-viewer::backdrop { background: #17191d; }
+.gitiu-viewer .gv-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: calc(16px + env(safe-area-inset-top)) 28px 14px; border-bottom: 1px solid #ffffff12; }
+.gv-heading { display: flex; align-items: baseline; gap: 16px; min-width: 0; }
+.gv-title { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 15px; font-weight: 500; }
+.gv-counter { flex-shrink: 0; color: #aaadb5; font: 12px/1.5 Consolas, monospace; }
+.gv-tools { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.gitiu-viewer :is(button, .gv-original) { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid #ffffff20; border-radius: 11px; background: #ffffff06; color: #dedfe3; box-shadow: none; font-family: inherit; font-size: 12px; line-height: 1.3; cursor: pointer; text-decoration: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: color .15s, background-color .15s, border-color .15s; }
+.gitiu-viewer :is(button,.gv-original):hover { background: #aabbd018; border-color: #aabbd088; color: #c3d0e0; }
+
+.gitiu-viewer :is(button,.gv-original):focus-visible { outline: 2px solid #aabbd0; outline-offset: 3px; }
+.gitiu-viewer button:disabled { opacity: .25; cursor: default; }
+.gitiu-viewer button:disabled:hover { background: #ffffff06; border-color: #ffffff20; color: #dedfe3; }
+
+.gitiu-viewer svg { display: block; width: 19px; height: 19px; pointer-events: none; }
+.gitiu-viewer .gv-close { margin-left: 8px; background: #aabbd0; border-color: #aabbd0; color: #1c1e22; }
+.gv-stage { position: relative; min-height: 0; min-width: 0; }
+.gv-canvas { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; touch-action: none; }
+.gitiu-viewer .gv-image { display: block; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 3px; background: transparent; object-fit: contain; user-select: none; -webkit-user-drag: none; transform-origin: center; cursor: zoom-in; }
+.gv-zoomed .gv-image { cursor: grab; }
+.gv-zoomed .gv-canvas:active .gv-image { cursor: grabbing; }
+.gitiu-viewer [hidden] { display: none !important; }
+.gitiu-viewer :is(.gv-prev,.gv-next) { position: absolute; top: 50%; transform: translateY(-50%); background: #25282dee; box-shadow: 0 3px 18px #0005; }
+.gv-prev { left: 20px; } .gv-next { right: 20px; }
+.gv-status { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: #aaadb5; font-size: 14px; pointer-events: none; }
+.gitiu-viewer .gv-status button { width: auto; padding: 0 18px; pointer-events: auto; }
+.gv-footer { padding: 10px 28px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid #ffffff12; }
+.gv-thumbs { display: flex; justify-content: safe center; gap: 9px; max-width: 100%; padding: 5px 3px 8px; overflow-x: auto; scrollbar-width: thin; }
+.gitiu-viewer .gv-thumbs button { position: relative; flex: 0 0 58px; width: 58px; height: 48px; border-radius: 7px; overflow: hidden; background: #2e3239; opacity: .55; }
+.gv-thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; pointer-events: none; }
+.gitiu-viewer .gv-thumbs button[aria-pressed="true"] { opacity: 1; outline: 2px solid #aabbd0; outline-offset: 2px; }
+.gv-meta { display: flex; align-items: center; gap: 16px; min-height: 24px; padding-top: 4px; font-size: 11px; color: #aaadb5; }
+.gv-caption { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gv-help { color: #9298a3; }
+.gv-scale { min-width: 40px; text-align: right; color: #aabbd0; font-family: Consolas, monospace; }
+@media(max-width: 600px) {
+  .gitiu-viewer .gv-header { padding: calc(10px + env(safe-area-inset-top)) 12px 10px; gap: 10px; }
+  .gv-heading { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+  .gv-title { max-width: 100%; font-size: 13px; }
+  .gv-counter { font-size: 10px; }
+  .gv-tools { gap: 4px; }
+  .gitiu-viewer .gv-close { margin-left: 0; }
+  .gitiu-viewer :is(.gv-prev,.gv-next) { width: 44px; height: 44px; background: #1c1e22c9; }
+  .gv-prev { left: 8px; } .gv-next { right: 8px; }
+  .gv-footer { padding: 8px 14px calc(10px + env(safe-area-inset-bottom)); }
+  .gv-help { display: none; }
+  .gv-meta { font-size: 10px; }
+}
+@media(prefers-reduced-motion: reduce) { .gitiu-viewer :is(button,a) { transition: none; } }
+
+html.gitiu-viewing { scrollbar-gutter: auto; }

@@ -1,0 +1,25 @@
+.gitiu-archive-search,.filters,#taglabel,.SideNav-item {display:flex;align-items:center}
+.gitiu-archive-search {background:var(--paper);padding:5px;border:1px solid var(--line);border-radius:15px}
+input {flex:1;min-width:0;background:none;border:0;padding:10px 14px}
+.primary {color:var(--paper);background:var(--ink);padding-inline:24px}
+.primary:hover {color:var(--paper);background:var(--accent)}
+.filters {justify-content:space-between;flex-wrap:wrap;margin:16px 0 26px;gap:10px;color:var(--muted);font-size:13px}
+#taglabel {gap:6px;flex-wrap:wrap}
+#taglabel button {padding:0 13px}
+#taglabel button[aria-pressed=true] {background:var(--line);color:var(--ink)}
+small {color:var(--muted);font:13px system-ui}
+.archive-group:not([hidden]) {display:grid;grid-template-columns:18% 1fr;border-top:1px solid var(--line);padding:16px 0 26px}
+.gitiu-archive-year {font:italic 32px/1.8 Georgia;color:var(--accent)}
+.SideNav-item {gap:24px;padding:13px 0;border-bottom:1px solid var(--line)}
+.lists:last-child a {border-bottom:0}
+time {color:var(--muted);font:15px Georgia;letter-spacing:.05em}
+.listTitle {flex:1;font:600 19px/1.6 var(--serif)}
+@media(max-width:700px){
+ .archive-group:not([hidden]) {display:block;padding:10px 0}
+ .gitiu-archive-year {font-size:26px}
+ #taglabel {gap:0}
+ #taglabel button {padding:0 9px}
+ .SideNav-item {gap:12px}
+ .listTitle {font-size:17px}
+ .SideNav-item small {font-size:12px;max-width:20%}
+}

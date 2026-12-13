@@ -1,20 +1,15 @@
 <!DOCTYPE html>
-<html data-color-mode="light" data-dark-theme="dark_colorblind" data-light-theme="light" lang="zh-CN">
+<html lang="zh-CN" data-color-mode="light">
 <head>
-    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+<meta content="text/html; charset=utf-8" http-equiv="content-type" />
 <!-- gitiu-theme-start -->
 <script>(function(){var r=document.documentElement,m='light';try{m=localStorage.getItem('meek_theme')||'light'}catch(e){}if(!['light','dark','auto'].includes(m))m='light';r.setAttribute('data-color-mode',m);r.setAttribute('data-gitiu-system-dark',String(matchMedia('(prefers-color-scheme: dark)').matches));})();</script>
 <style id="gitiu-first-paint">html{background-color:#f6f5f1;color:#30332e;color-scheme:light}html[data-color-mode="dark"]{background-color:#1c1e22;color:#dedfe3;color-scheme:dark}@media(prefers-color-scheme:dark){html[data-color-mode="auto"]{background-color:#1c1e22;color:#dedfe3;color-scheme:dark}}</style>
 <!-- gitiu-theme-end -->
 
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
-    <link rel='stylesheet' href='/gitiu-bento.css?v=20260910m' /><script defer src='/gitiu-bento.js?v=20260910m'></script>
-    <link rel="icon" href="/cat.svg"><script>
-        let theme = localStorage.getItem("meek_theme") || "light";
-        document.documentElement.setAttribute("data-color-mode", theme);
-    </script>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<link rel="icon" href="/logos/mark.svg">
 <meta name="description" content="我的生活际遇！">
 <meta property="og:title" content="Gitiu's Blog">
 <meta property="og:description" content="我的生活际遇！">
@@ -22,208 +17,219 @@
 <meta property="og:url" content="https://www.gitiu.com">
 <meta property="og:image" content="/cat.svg">
 <title>Gitiu's Blog</title>
-
-</head>
 <style>
-body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
-#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
-#footer {margin-top:64px; text-align: center;font-size: small;}
-
-</style>
-
-<style>
-.avatar {transition: 0.8s;width:64px;height:64px;object-fit: cover;}
-.avatar:hover{transform: scale(1.15) rotate(360deg);}
-.title-left a{color:inherit;text-decoration:none;vertical-align: bottom;font-size:40px;font-weight: bold;font-family:Monaco;margin-left:8px;}
-.title-right{display:flex;margin:auto 0 0 auto;}
-.title-right button{margin-right:8px;padding:16px;}
-.title-right .circle{padding: 14px 16px;}
-
-.SideNav{min-width: 360px;}
-.SideNav-icon{margin-right: 16px}
-.SideNav-item .Label{color: #fff;margin-left:4px;}
-.d-flex{min-width:0;}
-.listTitle{overflow:hidden;white-space:nowrap;text-overflow: ellipsis;max-width: 100%;}
-.listLabels{white-space:nowrap;display:flex;}
-.listLabels object{max-height:16px;max-width:24px;}
-
-@media (max-width: 600px) {
-    body {padding: 8px;}
-    .avatar {width:40px;height:40px;}
-    .blogTitle{display:none;}
-    #buttonRSS{display:none;}
-    .LabelTime{display:none;}
+:root {
+  --paper:#fffdf6; --ink:#293936; --muted:#626b64; --line:#dbddd4; --accent:#94512d;
+  --horizon:#ffdfb2; --sun:#ec8553; --far:#d7ae87; --mid:#94a89a;
+  --near:#557a71; --front:#243f3c;
+  --serif:Georgia,"Songti SC","Noto Serif CJK SC","SimSun",serif;
 }
+html[data-color-mode=dark],html[data-color-mode=auto][data-gitiu-system-dark=true] {
+  --paper:#242b35; --ink:#edece6; --muted:#afb9c4; --line:#393f48; --accent:#eab889;
+  --horizon:#687a97; --sun:#ffedc6; --far:#506380; --mid:#394e68;
+  --near:#253950; --front:#101b2c;
+}
+* {box-sizing:border-box}
+body {margin:0 auto;color:var(--ink);font:15px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+h1,h2,p {margin:0}
+a,button {color:inherit;text-decoration:none;cursor:pointer;transition:color .18s}
+a:hover,button:hover {color:var(--accent)}
+:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+#theme :is(.dark,.auto),#theme:is([data-mode=dark],[data-mode=auto]) .light {display:none}
+#theme[data-mode=dark] .dark,#theme[data-mode=auto] .auto {display:block}
+body {max-width:988px;padding:24px 36px;overflow-wrap:anywhere}
+button,input {font:inherit;color:inherit}
+button {background:none;border:0}
+.gitiu-control {border-radius:11px;min-height:44px;padding:0 16px;font-size:14px}
+#header,#header nav,.heading,#footer,.byline {display:flex;align-items:center}
+#header,#footer,.heading {justify-content:space-between}
+#header {border-bottom:1px solid var(--line);padding-bottom:18px}
+#header nav {gap:clamp(16px,3vw,36px)}
+#header a {display:grid;align-items:center;min-height:44px}
+#header a[aria-current],.byline a {color:var(--accent)}
+#header a[aria-current] {text-decoration:underline;text-underline-offset:9px}
+#theme {width:44px;padding:0}
+#theme svg {width:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+#footer {margin-top:24px;padding:22px 0 8px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:700px){
+  body {padding:14px 20px 20px}
+  #header {padding-bottom:10px}
+  #header nav {font-size:14px;gap:clamp(9px,3vw,18px)}
+  #buttonHome .gitiu-brand-logo {width:22vw;height:auto}
+  #theme {margin:0 -9px 0 -6px}
+  #footer {display:block;text-align:center;line-height:2}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none}}
+body {max-width:1136px}
+main {display:grid;grid-template-columns:minmax(0,1fr) 29%;column-gap:6%;align-items:start}
+.cover {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin:30px 0 34px;background:var(--paper);border-radius:18px;overflow:hidden}
+.intro {padding:26px 0 26px 5%;position:relative;z-index:1;white-space:nowrap}
+.kicker {font:italic 21px Georgia;color:var(--accent)}
+h1 {font:700 clamp(32px,4vw,48px)/1.35 var(--serif);margin:14px 0 26px;letter-spacing:.12em}
+.stats {display:flex;gap:16px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stats b {font-weight:500}
+.lake {width:51%;margin:-2% 0 -1% -6%;mask-image:linear-gradient(90deg,transparent,#000 32%)}
+.journal header,aside header,.extras,.gitiu-post-meta {display:flex;align-items:center;justify-content:space-between}
+.journal header,aside header {font-size:13px;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:12px}
+.journal h2,aside header span:first-child {font:600 16px/2 system-ui;letter-spacing:.12em;color:var(--ink)}
+.journal header a {line-height:44px;margin:-6px 0}
+.gitiu-post-item {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:22px 0;overflow-wrap:anywhere}
+.gitiu-post-item+.gitiu-post-item {border-top:1px solid var(--line)}
+.gitiu-post-item h2 {font:700 clamp(21px,2vw,25px)/1.4 var(--serif);letter-spacing:.04em}
+.gitiu-post-item p {color:var(--muted);margin-top:8px;font-size:14px;line-height:1.9}
+.gitiu-post-meta {align-self:start;flex-direction:column-reverse;align-items:end;gap:10px;font-size:12px;color:var(--accent);padding-top:6px}
+time,.gitiu-label-date {font:13px system-ui;letter-spacing:.04em;color:var(--muted)}
+.gitiu-quick-card {display:block;overflow-wrap:anywhere}
+.gitiu-quick-card p {margin:32px 0 14px;font:24px/1.65 var(--serif)}
+.extras {margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+.extras a {padding:0;display:flex;gap:9px;align-items:center;color:var(--muted)}
+.extras svg {width:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.extras a:hover {color:var(--accent)}
+@media(max-width:960px){.since {display:none}}
+@media(max-width:760px){
+  main {display:block}
+  .cover {margin:18px 0 24px}
+  .kicker {font-size:clamp(14px,3.6vw,19px)}
+  h1 {font-size:5.2vw;letter-spacing:.05em;margin:6px 0 12px}
+  .stats {font-size:12px;gap:12px}
+  .intro {width:43%;padding:18px 0 18px 5%}
+  .stats>span:nth-child(2) {display:none}
+  .lake {width:57%;margin-left:-10%;align-self:end}
+  .gitiu-post-item {display:block;padding:17px 0}
+  .gitiu-post-item p {margin:6px 0}
+  .gitiu-post-meta {flex-direction:row-reverse;justify-content:flex-end;gap:12px}
+  aside {margin-top:26px}
+  .gitiu-quick-card p {margin:16px 0 8px;font-size:21px}
+}
+@media(max-width:360px){.stats {font-size:11px;gap:6px}}
 </style>
-
-
-
+</head>
 <body class="gitiu-home">
-    <div id="header">
-<div class="title-left">
-    <img src="/cat.svg" class="avatar circle" id="avatarImg" alt="avatar"><a class="blogTitle">Gitiu's Blog</a></div>
-<div class="title-right">
-    <a href="https://www.gitiu.com/tag.html" id="buttonSearch" class="btn btn-invisible circle" title="搜索">
-        <svg class="octicon" width="16" height="16" >
-            <path id="pathSearch" fill-rule="evenodd"></path>
-        </svg>
-    </a>
-    
-    <a href="https://www.gitiu.com/link.html" class="btn btn-invisible circle" title="友链">
-        <svg class="octicon" width="16" height="16" >
-            <path id="友链" fill-rule="evenodd"></path>
-        </svg>
-    </a><a href="https://www.gitiu.com/about.html" class="btn btn-invisible circle" title="关于">
-        <svg class="octicon" width="16" height="16" >
-            <path id="关于" fill-rule="evenodd"></path>
-        </svg>
-    </a>
-    <a href="https://www.gitiu.com/rss.xml" target="_blank" id="buttonRSS" class="btn btn-invisible circle" title="RSS">
-        <svg class="octicon" width="16" height="16" >
-            <path id="pathRSS" fill-rule="evenodd"></path>
-        </svg>
-    </a>
-    <a class="btn btn-invisible circle" onclick="modeSwitch()" title="切换主题">
-        <svg class="octicon" width="16" height="16" >
-            <path id="themeSwitch" fill-rule="evenodd"></path>
-        </svg>
-    </a>
-</div>
-</div>
-    
-<div id="content">
-  <section class="gitiu-bento-grid">
-    
-    <article class="gitiu-card gitiu-profile-card">
-      <div class="gitiu-profile-top">
-        <div>
-          <h1><a class="gitiu-brand-link" href="index.html"><img class="gitiu-brand-logo" src="/logos/gitiu-cat.svg" width="240" height="72" alt="Gitiu&#x27;s Blog"></a></h1>
-          <span class="gitiu-brand-subtitle"><img class="gitiu-slogan-art" src="/logos/gitiu-slogan.svg" width="240" height="40" alt="我的生活际遇"></span>
-        </div>
-      </div>
-      <div class="gitiu-notebook" aria-label="博客记录摘要">
-        <div class="gitiu-notebook-counts">
-          <div class="gitiu-notebook-entry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l5 5M4 20l5-1L20 8a2.8 2.8 0 0 0-4-4L5 15l-1 5ZM13 20h7"/></svg><strong>14</strong><span>条记录</span></div>
-          <div class="gitiu-notebook-entry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H5l-3 3V11a9 9 0 0 1 18 0Z"/><path d="M7 10h8M7 14h5"/></svg><strong>2</strong><span>条评论</span></div>
-        </div>
-        <div class="gitiu-notebook-time" aria-label="建站于 2019.10.24，至今 2579 天">
-          <span class="gitiu-notebook-thread" aria-hidden="true"></span>
-          <span class="gitiu-notebook-since"><span>始于</span> 2019.10.24</span>
-          <span class="gitiu-notebook-today"><span class="gitiu-notebook-day-prefix">第 </span><strong>2579</strong> 天</span>
-        </div>
-      </div>
-      <div class="gitiu-profile-links" role="navigation" aria-label="探索博客">
-        <div class="gitiu-links">
-          <a class="gitiu-link-pill gitiu-link-about" href="about.html"><svg class="octicon" width="16" height="16" aria-hidden="true"><path d="M10.561 8.073a6.005 6.005 0 0 1 3.432 5.142.75.75 0 1 1-1.498.07 4.5 4.5 0 0 0-8.99 0 .75.75 0 0 1-1.498-.07 6.004 6.004 0 0 1 3.431-5.142 3.999 3.999 0 1 1 5.123 0ZM10.5 5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"></path></svg><span>关于</span></a>
-          <a class="gitiu-link-pill gitiu-link-post" href="tag.html"><svg class="octicon" width="16" height="16" aria-hidden="true"><path d="M0 3.75C0 2.784.784 2 1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25Zm1.75-.25a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25ZM3.5 6.25a.75.75 0 0 1 .75-.75h7a.75.75 0 0 1 0 1.5h-7a.75.75 0 0 1-.75-.75Zm.75 2.25h4a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1 0-1.5Z"></path></svg><span>归档</span></a>
-          <a class="gitiu-link-pill gitiu-link-link" href="link.html"><svg class="octicon" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg><span>友链</span></a>
-          <a class="gitiu-link-pill gitiu-link-rss" href="rss.xml"><svg class="octicon" width="16" height="16" aria-hidden="true"><path d="M2.002 2.725a.75.75 0 0 1 .797-.699C8.79 2.42 13.58 7.21 13.974 13.201a.75.75 0 0 1-1.497.098 10.502 10.502 0 0 0-9.776-9.776.747.747 0 0 1-.7-.798ZM2.84 7.05h-.002a7.002 7.002 0 0 1 6.113 6.111.75.75 0 0 1-1.49.178 5.503 5.503 0 0 0-4.8-4.8.75.75 0 0 1 .179-1.489ZM2 13a1 1 0 1 1 2 0 1 1 0 0 1-2 0Z"></path></svg><span>RSS</span></a>
-        </div>
-      </div>
-    </article>
-    
-    <article class="gitiu-card gitiu-post-card">
-      <div class="gitiu-card-head">
-        <span>最近更新</span>
-        <div class="icon-row">
-          <a class="gitiu-icon-button" href="tag.html" title="搜索" ><svg class="octicon" width="16" height="16" aria-hidden="true"><path d="M15.7 13.3l-3.81-3.83A5.93 5.93 0 0 0 13 6c0-3.31-2.69-6-6-6S1 2.69 1 6s2.69 6 6 6c1.3 0 2.48-.41 3.47-1.11l3.83 3.81c.19.2.45.3.7.3.25 0 .52-.09.7-.3a.996.996 0 0 0 0-1.41v.01zM7 10.7c-2.59 0-4.7-2.11-4.7-4.7 0-2.59 2.11-4.7 4.7-4.7 2.59 0 4.7 2.11 4.7 4.7 0 2.59-2.11 4.7-4.7 4.7z"></path></svg></a>
-          <a class="gitiu-icon-button" href="javascript:void(0)" title="切换主题" onclick="modeSwitch(); return false;"><svg class="octicon" width="16" height="16" aria-hidden="true"><path d="M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z"></path></svg></a>
-        </div>
-      </div>
-      <div class="gitiu-post-list">
+<header id="header">
+<a href="/" id="buttonHome" aria-label="首页"><svg xmlns="http://www.w3.org/2000/svg" class="gitiu-brand-logo" width="120" height="36" viewBox="0 0 240 72" role="img" aria-label="Gitiu"><title>Gitiu</title><path d="M10 24V9L24 18Q34 14 44 18L58 9V43Q58 61 34 61Q10 61 10 43Z" fill="var(--line)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M15 13L26 22L14 28M53 13L42 22L54 28" fill="var(--accent)" opacity=".6"/><path d="M24 34V38M44 34V38M30 46Q34 50 38 46M8 40L1 38M8 46H1M60 40L67 38M60 46H67" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><g transform="translate(79 10)" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M29 22C29 7 5 7 5 23S29 39 29 23V43Q29 57 10 51M46 17V38M66 6V30Q66 39 77 37M57 16H77M94 17V38M113 17V29Q113 41 125 38Q135 36 135 27V17"/><path d="M46 5V5.2M94 5V5.2" stroke-width="7"/></g></svg></a>
+<nav aria-label="探索博客"><a href="/tag.html">归档</a><a href="/talk.html">说说</a><a href="/link.html">友链</a><a href="/about.html">关于</a><button class="gitiu-control" id="theme" type="button" aria-label="切换主题" title="切换主题">
+      <svg viewBox="0 0 24 24">
+        <g class="light"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        <path class="dark" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
+        <g class="auto"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3m-4 0h8"/></g>
+      </svg>
+    </button></nav>
+</header>
+<main id="content" class="gitiu-bento-grid">
+  <section class="cover">
+    <div class="intro">
+      <span class="kicker">Gitiu’s Journal</span>
+      <h1>我的生活际遇</h1>
+      <div class="stats"><span>14 条记录</span><span>2 条评论</span><time class="since" datetime="2019-10-24">始于 2019.10.24</time><span>第 <b id="days">2607</b> 天</span></div>
+    </div>
+    <svg class="lake" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="var(--paper)"/><stop offset=".65" stop-color="var(--horizon)"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="var(--horizon)"/><stop offset="1" stop-color="var(--mid)"/>
+    </linearGradient>
+    <path id="fir" d="M0 0L-5 15l3-1-7 13 5-2-8 14 7-3-10 15 13-3v9h4v-9l13 3-10-15 7 3-8-14 5 2-7-13 3 1Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H480V300H0Z"/>
+  <circle cx="321" cy="104" r="41" fill="var(--sun)"/>
+  <path d="M215 89q7-1 11 4 2-7 10-9m-55-10q6 0 9 4 3-6 9-7m40-11q5 0 8 3 2-5 7-6" fill="none" stroke="var(--near)" stroke-width="2" stroke-linecap="round"/>
+  <path fill="var(--far)" d="M0 111l54-25 28 7 20-2 83 37 50-16 15 3 37 14 43-7 60-28 19 4 71-39v123H0Z"/>
+  <path fill="var(--mid)" d="M0 84q51 11 86 35l29 5 70 26 52 8 35-11 46-3 49-19 30-4 83-37v100H0Z"/>
+  <path fill="var(--near)" d="M0 106l81 38 18 1 60 15 65 12-224 6ZM480 108l-67 29-27 4-55 19-74 12 223 9Z"/>
+  <path fill="url(#lake)" d="M0 172H480V300H0Z"/>
+  <path stroke="var(--paper)" stroke-width="2" opacity=".85" d="M301 177h36m-45 6h32m-14 6h37m-72 7h42m13 0h20m-57 9h50m-31 9h42m-52 11h18m-69-42h23m-69 17h39m101-22h47m-237 12h34m178 20h30"/>
+  <g fill="var(--near)">
+    <use href="#fir" transform="translate(446 128) scale(1.6)"/><use href="#fir" x="415" y="159"/><use href="#fir" x="467" y="140"/>
+    <path d="M480 189l-46 9-57 17-36 4h139Z"/>
+  </g>
+  <g fill="var(--front)">
+    <use href="#fir" transform="translate(15 79) scale(2.9)"/><use href="#fir" transform="translate(57 139) scale(1.7)"/><use href="#fir" transform="translate(85 168) scale(1.2)"/>
+    <path d="M0 211l69 9 47 14 64 4 29 9 25-1 38 12 19 15 64 6 56-18 69-6v45H0Z"/>
+    <path d="M150 243q-7-10 1-25l6-12q-10-6-7-25l10 8q6-2 13 0l10-8q3 18-8 25c3 12 15 22 8 37Z"/>
+    <path d="M156 237c-25 4-28-20-41-14" fill="none" stroke="var(--front)" stroke-width="7" stroke-linecap="round"/>
+    <use href="#fir" transform="translate(475 153) scale(2)"/><use href="#fir" x="439" y="213"/>
+  </g>
+</svg>
+  </section>
+  <section class="journal">
+    <header><h2>往期文章</h2><a href="tag.html#文章">全部文章 ↗</a></header>
+    <div class="gitiu-post-list">
       <a class="gitiu-post-item" href="post/1.html">
         <div>
           <h2>第一篇文章作为测试</h2>
           <p>欢迎使用 Arya 在线 Markdown 编辑器 Arya，是一款...</p>
         </div>
-        <div class="gitiu-post-meta"><span class="Label gitiu-soft-label gitiu-label-neutral">test</span><span class="Label gitiu-soft-label gitiu-label-date">2024-10-28</span></div>
+        <div class="gitiu-post-meta"><span class="gitiu-label-neutral">test</span><span class="gitiu-label-date">2024-10-28</span></div>
       </a>
       <a class="gitiu-post-item" href="post/6.html">
         <div>
           <h2>翻篇-很早以前的读书笔记</h2>
           <p>大概是因为博客之前崩掉了，所以心情不是特别的好，之前发布的东西都很难...</p>
         </div>
-        <div class="gitiu-post-meta"><span class="Label gitiu-soft-label gitiu-label-article">文章</span><span class="Label gitiu-soft-label gitiu-label-date">2024-10-28</span></div>
+        <div class="gitiu-post-meta"><span class="gitiu-label-article">文章</span><span class="gitiu-label-date">2024-10-28</span></div>
       </a></div>
-      <div class="gitiu-pagination">
-        <span>显示最新 2 篇</span>
-        <a class="gitiu-more" href="tag.html#文章">全部文章</a>
-      </div>
-    </article>
-    
-    <a class="gitiu-card gitiu-quick-card" href="talk.html">
-      <div class="gitiu-card-head"><span>说说看板</span><span class="Label" style="background-color:#fde8f5;color:#9d2b72">时间线</span></div>
-      <p class="gitiu-quote">“该下车了。”</p>
-      <span class="gitiu-card-subtle gitiu-quote-more">全部动态 →</span>
-    </a>
   </section>
-</div>
-    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://www.gitiu.com">Gitiu's Blog</a></div>
+  <aside><a class="gitiu-quick-card" href="talk.html">
+    <header><span>最新说说</span><span>全部动态 ↗</span></header>
+    <p>“该下车了。”</p>
+    <time>2026-06-14</time>
+  </a>
+  <div class="extras">
+    <a class="gitiu-control" href="tag.html?search" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>搜索文章</a>
+    <a class="gitiu-control" href="rss.xml"><svg viewBox="0 0 24 24"><circle cx="5" cy="19" r="1"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>RSS 订阅</a>
+  </div></aside>
+</main>
+<div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="index.html">Gitiu's Blog</a></div>
 <div id="footer2"><span id="filingNum"><a href="https://beian.miit.gov.cn/" target="_blank">苏ICP备19040799号-2</a> • </span>
-    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+    <span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
 </div>
-
 <script>
-var now=new Date();
-document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+(() => {
+const root = document.documentElement;
+const system = matchMedia('(prefers-color-scheme: dark)');
+const toggle = document.querySelector('#theme');
 
-if("10/24/2019"!=""){
-    var startSite=new Date("10/24/2019");
-    var diff=now.getTime()-startSite.getTime();
-    var diffDay=Math.floor(diff/(1000*60*60*24));
-    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+const choice = new URLSearchParams(location.search).get('logo');
+const alternate = ['seal', 'fold'].includes(choice) && new Image(120, 36);
+if (alternate) {
+  alternate.className = 'gitiu-brand-logo';
+  alternate.alt = 'Gitiu';
+  document.querySelector('.gitiu-brand-logo').replaceWith(alternate);
 }
+
+function syncTheme() {
+  const mode = root.dataset.colorMode;
+  root.dataset.gitiuSystemDark = system.matches;
+  const dark = mode === 'dark' || (mode === 'auto' && system.matches);
+  if (alternate) alternate.src = '/logos/gitiu-' + choice + (dark ? '-dark' : '') + '.svg';
+  toggle.dataset.mode = mode;
+  toggle.title = '切换主题';
+  toggle.ariaDescription = '当前' + {light:'浅色', dark:'深色', auto:'跟随系统'}[mode];
+}
+toggle.addEventListener('click', () => {
+  const next = {light:'dark', dark:'auto', auto:'light'}[root.dataset.colorMode];
+  root.dataset.colorMode = next;
+  try { localStorage.setItem('meek_theme', next); } catch {}
+  syncTheme();
+});
+system.addEventListener('change', syncTheme);
+syncTheme();
+
+const today = new Date();
+document.querySelector('#copyrightYear').textContent = today.getFullYear();
+window.__gitiuBentoReady = 'journal';
+
+if ('serviceWorker' in navigator) addEventListener('load', () => {
+  requestAnimationFrame(() => requestAnimationFrame(() => import('/journal-nav.js').catch(() => {})));
+}, {once:true});
+const since = document.querySelector('time.since');
+if (since) {
+  const midnight = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  document.querySelector('#days').textContent = Math.floor((midnight - Date.parse(since.dateTime)) / 86400000);
+}
+})();
 </script></div>
 </body>
-<script>
-var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'search': 'M15.7 13.3l-3.81-3.83A5.93 5.93 0 0 0 13 6c0-3.31-2.69-6-6-6S1 2.69 1 6s2.69 6 6 6c1.3 0 2.48-.41 3.47-1.11l3.83 3.81c.19.2.45.3.7.3.25 0 .52-.09.7-.3a.996.996 0 0 0 0-1.41v.01zM7 10.7c-2.59 0-4.7-2.11-4.7-4.7 0-2.59 2.11-4.7 4.7-4.7 2.59 0 4.7 2.11 4.7 4.7 0 2.59-2.11 4.7-4.7 4.7z', 'rss': 'M2.002 2.725a.75.75 0 0 1 .797-.699C8.79 2.42 13.58 7.21 13.974 13.201a.75.75 0 0 1-1.497.098 10.502 10.502 0 0 0-9.776-9.776.747.747 0 0 1-.7-.798ZM2.84 7.05h-.002a7.002 7.002 0 0 1 6.113 6.111.75.75 0 0 1-1.49.178 5.503 5.503 0 0 0-4.8-4.8.75.75 0 0 1 .179-1.489ZM2 13a1 1 0 1 1 2 0 1 1 0 0 1-2 0Z', 'upload': 'M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z M11.78 4.72a.749.749 0 1 1-1.06 1.06L8.75 3.811V9.5a.75.75 0 0 1-1.5 0V3.811L5.28 5.78a.749.749 0 1 1-1.06-1.06l3.25-3.25a.749.749 0 0 1 1.06 0l3.25 3.25Z', 'post': 'M0 3.75C0 2.784.784 2 1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25Zm1.75-.25a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25ZM3.5 6.25a.75.75 0 0 1 .75-.75h7a.75.75 0 0 1 0 1.5h-7a.75.75 0 0 1-.75-.75Zm.75 2.25h4a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1 0-1.5Z', 'link': 'm7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z', 'about': 'M10.561 8.073a6.005 6.005 0 0 1 3.432 5.142.75.75 0 1 1-1.498.07 4.5 4.5 0 0 0-8.99 0 .75.75 0 0 1-1.498-.07 6.004 6.004 0 0 1 3.431-5.142 3.999 3.999 0 1 1 5.123 0ZM10.5 5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z'};
-var utterancesLoad=0;
-
-let themeSettings={
-    "dark": ["dark","moon","#00f0ff","dark-blue"],
-    "light": ["light","sun","#ff5000","github-light"],
-    "auto": ["auto","sync","","preferred-color-scheme"]
-};
-function changeTheme(mode, icon, color, utheme){
-    document.documentElement.setAttribute("data-color-mode",mode);
-    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
-    document.getElementById("themeSwitch").parentNode.style.color=color;
-    if(utterancesLoad==1){utterancesTheme(utheme);}
-}
-function modeSwitch(){
-    let currentMode=document.documentElement.getAttribute('data-color-mode');
-    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
-    localStorage.setItem("meek_theme", newMode);
-    if(themeSettings[newMode]){
-        changeTheme(...themeSettings[newMode]);
-    }
-}
-function utterancesTheme(theme){
-    const message={type:'set-theme',theme: theme};
-    const iframe=document.getElementsByClassName('utterances-frame')[0];
-    iframe.contentWindow.postMessage(message,'https://utteranc.es');
-}
-if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek main https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
-</script>
-
-<script>
-document.getElementById("pathSearch").setAttribute("d",IconList["search"]);
-document.getElementById("pathRSS").setAttribute("d",IconList["rss"]);
-iconTOP=document.getElementsByClassName("svgTop1");
-iconPost=document.getElementsByClassName("svgTop0");
-for(var i=0;i<iconTOP.length;i++){
-    iconTOP[i].setAttribute("d",IconList["upload"]);
-    iconTOP[i].parentNode.style.color="red";
-}
-for(var i=0;i<iconPost.length;i++){
-    iconPost[i].setAttribute("d",IconList["post"]);
-}
-
-
-
-document.getElementById("友链").setAttribute("d",value=IconList["link"]);document.getElementById("关于").setAttribute("d",value=IconList["about"]);
-</script>
-
-
 </html>

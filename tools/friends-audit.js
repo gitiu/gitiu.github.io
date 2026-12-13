@@ -1,9 +1,11 @@
 async page => {
-  // Simulate missing favicons: the local SVG must always remain visible.
+  // Domains from the current 友情链接 table in backup/友链.md.
+  const expected = ['bugxia.com', 'www.zjh336.cn', 'www.yuoo.cn', 'mikublog.com'];
   await page.route('**/favicon.ico', route => route.abort());
   await page.goto('http://127.0.0.1:4173/link.html');
   await page.locator('.friend-card').first().waitFor();
-  if (await page.locator('.friend-card').count() !== 6) throw Error('Missing friend');
+  const hosts = await page.locator('.friend-card').evaluateAll(links => links.map(a => a.hostname));
+  if (JSON.stringify(hosts) !== JSON.stringify(expected)) throw Error('Wrong friends: '+hosts);
   const results = [];
   for (const width of [320,390,768,1024,1440,2560]) {
     await page.setViewportSize({width,height:900});
@@ -14,7 +16,7 @@ async page => {
       fallbacks: [...document.querySelectorAll('.friend-emblem > svg')].filter(el => getComputedStyle(el).visibility !== 'hidden').length,
       gap: document.querySelector('#footer').getBoundingClientRect().top-document.querySelector('#content').getBoundingClientRect().bottom
     }));
-    if (sample.overflow || sample.fallbacks !== 6 || sample.gap > 28) throw Error(JSON.stringify(sample));
+    if (sample.overflow || sample.fallbacks !== expected.length || sample.gap > 28) throw Error(JSON.stringify(sample));
     results.push(sample);
     if ([390,1440].includes(width)) await page.screenshot({path:`output/playwright/friends-${width}.png`,fullPage:true});
   }

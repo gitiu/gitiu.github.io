@@ -1,0 +1,16 @@
+.gitiu-talk-year {display:grid;grid-template-columns:19% 1fr;border-top:1px solid var(--line);padding:24px 0}
+.gitiu-year-heading {font:italic 32px Georgia;color:var(--accent)}
+.gitiu-year-heading span {display:block;font:13px system-ui;margin-top:9px;color:var(--muted)}
+.gitiu-talk-item {display:flex;gap:26px;padding:8px 0 26px}
+.gitiu-talk-item+.gitiu-talk-item {border-top:1px solid var(--line);padding-top:26px}
+time {font:16px/1.9 Georgia;color:var(--accent)}
+.gitiu-talk-body {flex:1}
+h3 {font:700 22px/1.5 var(--serif);margin:0 0 8px}
+.gitiu-talk-body p {color:var(--muted);line-height:1.9}
+@media(max-width:700px){
+ .gitiu-talk-year {display:block}
+ .gitiu-year-heading {font-size:26px;margin-bottom:18px}
+ .gitiu-year-heading span {display:inline;margin-left:14px}
+ .gitiu-talk-item {gap:14px}
+ h3 {font-size:19px}
+}

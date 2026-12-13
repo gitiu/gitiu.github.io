@@ -1,5 +1,6 @@
 import hashlib
 import json
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -22,7 +23,7 @@ VARIANT_WIDTHS = (800, 1600)
 WEBP_QUALITY = 88
 MAX_DOWNLOAD_BYTES = 32 * 1024 * 1024
 REQUEST_TIMEOUT = 30
-IMAGE_SIZES = "(max-width: 760px) calc(100vw - 36px), 900px"
+IMAGE_SIZES = "(max-width: 800px) calc(100vw - 40px), 760px"
 VOID_TAGS = {
     "area",
     "base",
@@ -313,7 +314,7 @@ def update_attrs(attrs, entry, original_url, image_index, is_optimizable):
         set_attr("fetchpriority", "high")
     else:
         set_attr("loading", "lazy")
-        remove_attr("fetchpriority")
+        set_attr("fetchpriority", "low")
 
     if "alt" not in current:
         set_attr("alt", "")
@@ -323,6 +324,8 @@ def update_attrs(attrs, entry, original_url, image_index, is_optimizable):
 
 def optimize_page(path, manifest):
     html = path.read_text(encoding="utf-8")
+    # Unwrap our own generated pictures before rebuilding the responsive sources.
+    html = re.sub(r'<picture data-journal>(?:<source [^>]*>)*(<img [^>]*>)</picture>', r'\1', html)
     parser = PostImageParser(html)
     parser.feed(html)
     if not parser.images:
@@ -347,7 +350,18 @@ def optimize_page(path, manifest):
                 print(f"[image-optimize] keep original: {original_url} ({exc})")
 
         next_attrs = update_attrs(attrs, entry, original_url, index, is_optimizable)
-        replacements.append((image["start"], image["end"], render_img(next_attrs)))
+        markup = render_img(next_attrs)
+        if entry and len(entry["variants"]) > 1:
+            preview = min(entry["variants"], key=lambda item: item["width"])
+            # At phone width the 800px preview covers ~2x. The lightbox still uses
+            # the large src. Browsers without JS fall through to normal lazy loading.
+            placeholder = (f"data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20"
+                           f"viewBox='0%200%20{preview['width']}%20{preview['height']}'/%3E")
+            gate = ('<source data-wait media="(scripting: enabled)" '
+                    f'srcset="{placeholder}">') if index else ""
+            markup = (f'<picture data-journal>{gate}<source media="(max-width: 480px)" '
+                      f'srcset="{escape(preview["path"])}">{markup}</picture>')
+        replacements.append((image["start"], image["end"], markup))
         touched += 1
 
     for start, end, replacement in reversed(replacements):
@@ -371,6 +385,10 @@ def main():
         optimized_images += optimized
 
     write_manifest(manifest)
+    # Include the final responsive markup in the service worker release hash.
+    if (DOCS / "journal-sw.js").exists():
+        from journal.pages import build_cache
+        build_cache(DOCS)
     print(f"[image-optimize] processed {total_images} post images, optimized {optimized_images}")
     return 0
 

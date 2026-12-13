@@ -1,0 +1,8 @@
+<svg class="ridge" viewBox="0 0 224 84" aria-hidden="true">
+<circle cx="154" cy="35" r="25" fill="var(--sun)"/>
+<path fill="var(--far)" d="M12 73L78 40L93 42L106 37L146 56L179 43L195 48L224 36V77H12Z"/>
+<path fill="var(--mid)" d="M0 77L55 47L77 53L86 50L125 66L170 53L183 54L224 29V79H0Z"/>
+<path fill="var(--near)" d="M0 77L55 60L78 65L92 64L133 73L172 63L198 59L224 46V79H0Z"/>
+<path fill="var(--front)" d="M100 79L172 71L198 65L224 63V79Z"/>
+<path d="M58 23q6-1 9 4 2-6 9-7m10-7q5-1 8 3 3-5 8-5" fill="none" stroke="var(--near)" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,36 @@
+body:not(.gitiu-link-page) {max-width:800px;padding-inline:min(20px,5vw);min-height:100vh;display:flex;flex-direction:column}
+body:not(.gitiu-link-page) main {flex:1}
+.byline {color:var(--muted);gap:18px;font-size:14px;margin-top:-18px}
+.byline time {font-variant-numeric:tabular-nums}
+.byline a {border-left:1px solid var(--line);padding-left:18px}
+.contents {position:relative;text-align:right;height:0;top:-34px}
+.toc-icon,#cmButton,.code-tools button,.friend-own button {border:1px solid var(--line);background:var(--paper);color:var(--accent)}
+#chapters {position:absolute;right:0;top:50px;width:min(100%,320px);padding:12px 20px;text-align:left;max-height:50vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 36px #152c3315;z-index:2}
+#chapters a {display:block;padding:9px}
+.markdown-body {border-top:1px solid var(--line);margin-top:32px;padding:34px 0 18px;font:18px/2 var(--serif);letter-spacing:.025em;text-wrap:pretty}
+.markdown-body :is(h1,h2,h3,h4) {margin:1.9em 0 .8em;font-size:1.32em;line-height:1.6;scroll-margin-top:40px}
+.markdown-body>:first-child {margin-top:0}
+.markdown-body p {margin:0 0 1.15em}
+.markdown-body img {display:block;max-width:100%;height:auto;margin:18px auto 0;border-radius:10px;cursor:zoom-in}
+.markdown-body a {color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.markdown-body blockquote {color:var(--muted);border-left:3px solid var(--mid);margin:24px 0;padding-left:22px}
+.markdown-body hr {width:12%;border:0;border-top:1px solid var(--mid);margin:36px auto}
+.markdown-body table {display:block;max-width:100%;overflow:auto;border-collapse:collapse}
+td,th {border:1px solid var(--line);padding:6px 12px}
+pre,code {font:14px/1.8 Consolas,monospace;letter-spacing:0;background:var(--paper);border-radius:4px}
+pre {overflow:auto;padding:18px;margin:0 0 22px}
+.code-tools {display:flex;justify-content:end;align-items:center;gap:14px;background:var(--paper);font:13px system-ui}
+.pl-k,.pl-ent {color:var(--accent)}
+.pl-s,.pl-c1 {color:var(--muted)}
+.pl-c {color:var(--muted)}
+
+#cmButton {display:block;margin:16px auto 22px;min-width:132px}
+#cmButton[hidden] {display:none}
+#comments {width:100%}
+.gitiu-about-page .markdown-body {margin-top:0}
+@media(max-width:700px){
+  .markdown-body {font-size:17px;padding-top:24px}
+  .byline {margin-top:-8px;font-size:13px;gap:10px}
+  .byline a {padding-left:10px}
+  .gitiu-post-page:not(.gitiu-about-page,.gitiu-link-page) .ridge {width:21%}
+}

@@ -18,6 +18,9 @@ jobs:
     name: Generate blog
     runs-on: ubuntu-24.04
     if: ${{ github.event.repository.owner.id == github.event.sender.id || github.event_name == 'schedule' }}
+    outputs:
+      publish: ${{ steps.release.outputs.publish }}
+      paths: ${{ steps.release.outputs.paths }}
     permissions: write-all
     steps:
       - name: Checkout
@@ -103,7 +106,21 @@ jobs:
           git push || echo "nothing to push"
           sleep 3
           
+      - name: Check published content before scheduled deployment
+        id: release
+        run: |
+          tree=$(git rev-parse HEAD:docs)
+          publish=true
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            live=$(curl -fsS --max-time 10 "https://www.gitiu.com/pages-revision.txt" || true)
+            if [ "$live" = "$tree" ]; then publish=false; fi
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+          echo "paths=$(python tools/warm-pages.py --list)" >> "$GITHUB_OUTPUT"
+          echo "$tree" > docs/pages-revision.txt
+
       - name: Upload artifact
+        if: steps.release.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: 'docs/.'
@@ -112,6 +129,7 @@ jobs:
     name: Deploy blog
     runs-on: ubuntu-latest
     needs: build
+    if: needs.build.outputs.publish == 'true'
     permissions:
       contents: write
       pages: write
@@ -123,6 +141,17 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Checkout warming script
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Warm public pages from this runner's region
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          JOURNAL_PATHS: ${{ needs.build.outputs.paths }}
+        run: python3 tools/warm-pages.py

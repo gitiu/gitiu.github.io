@@ -1,15 +1,37 @@
 .gitiu-link-page #postBody {margin:0;padding:0;border:0;font:15px/1.8 system-ui}
-.friend-grid {display:grid;grid-template-columns:1fr 1fr;gap:14px}
-#postBody .friend-card {display:flex;gap:16px;align-items:center;padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:16px;text-decoration:none;color:inherit}
-#postBody .friend-card:hover {border-color:var(--mid)}
-.friend-emblem {width:48px;flex:none}
-.friend-emblem svg {display:block;background:var(--horizon);fill:var(--sun);border-radius:50%}
-.friend-emblem path {fill:var(--near)}
-.friend-card:nth-child(even) svg {transform:scaleX(-1);background:var(--line)}
-.friend-card>span+span {flex:1}
-.friend-card strong {font:700 20px/1.6 var(--serif)}
-.friend-card small {display:block;color:var(--muted);font-size:13px}
-.friend-application,.friend-own {border-top:1px solid var(--line);margin-top:24px;padding-top:18px}
-.friend-own {display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-summary {cursor:pointer;line-height:44px;color:var(--accent)}
-@media(max-width:700px){.friend-grid {grid-template-columns:100%}#postBody .friend-card {padding:16px}}
+.gitiu-link-page .heading {align-items:center;padding:36px 0}
+.postmark {width:185px;color:var(--accent);opacity:.76;transform:rotate(-6deg)}
+.friend-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#postBody .friend-card {display:flex;gap:24px;align-items:center;position:relative;padding:28px;background:var(--paper);border:1px solid var(--line);border-radius:4px;text-decoration:none;color:inherit;box-shadow:0 3px 0 -1px var(--line)}
+.friend-card::after {content:"";position:absolute;inset:5px;pointer-events:none;border:1px solid var(--line);opacity:.6}
+.friend-card:nth-child(2n) {--tilt:4deg}
+.friend-emblem {width:28%;max-width:114px;flex:none;transform:rotate(var(--tilt,-4deg));filter:drop-shadow(1px 2px 1px #35261630)}
+.friend-emblem svg {display:block;width:100%;background:#fffaf0;padding:8px;mask:radial-gradient(circle at 4px 0,transparent 2px,#000 2.6px) top/8px 100% repeat-x,radial-gradient(circle at 4px 100%,transparent 2px,#000 2.6px) bottom/8px 100% repeat-x,radial-gradient(circle at 0 4px,transparent 2px,#000 2.6px) left/100% 8px repeat-y,radial-gradient(circle at 100% 4px,transparent 2px,#000 2.6px) right/100% 8px repeat-y;mask-composite:intersect}
+.address {flex:1;min-width:0}
+.friend-card strong {display:block;font:700 25px/1.35 var(--serif);padding-right:14px}
+.friend-card small {display:block;color:var(--muted);font-size:14px;margin:6px 0 12px}
+.friend-card small:last-child {border-top:1px dashed var(--line);padding-top:9px;margin:0;letter-spacing:.04em;font:italic 15px Georgia,serif;color:var(--accent)}
+.visit {position:absolute;top:16px;right:21px;font:21px Georgia;color:var(--accent)}
+#postBody .friend-card:is(:hover,:focus-visible) {border-color:var(--mid);color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+ .friend-emblem,.visit {transition:transform .3s}
+ .friend-card:is(:hover,:focus-visible) .friend-emblem {transform:rotate(0) scale(1.05)}
+ .friend-card:hover .visit {transform:translate(2px,-2px)}
+}
+.exchange {margin:40px 0 26px;padding:14px 0;border-block:1px solid var(--line);position:relative}
+.exchange summary {cursor:pointer;line-height:44px;font:700 19px/44px var(--serif);width:fit-content}
+.friend-rules {padding:20px 0 0}
+#copy-site {position:absolute;right:0;top:14px;color:var(--accent);padding:0}
+#copy-site:hover {text-decoration:underline}
+@media(max-width:900px){
+ #postBody .friend-card {padding:24px 19px;gap:16px}
+ .friend-card strong {font-size:21px}
+}
+@media(max-width:700px){
+ .friend-grid {grid-template-columns:100%;gap:15px}
+ .gitiu-link-page .heading {padding:24px 0}
+ .postmark {width:36%}
+ .friend-card small {font-size:13px;margin:3px 0 9px}
+ .exchange {margin-top:26px}
+ .friend-emblem svg {padding:6px}
+}

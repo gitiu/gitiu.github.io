@@ -1,0 +1,21 @@
+<svg viewBox="0 0 96 114" aria-hidden="true" fill="#254946">
+<path fill="#efb781" d="M0 0h96v114H0z"/><circle fill="#fff0cb" cx="60" cy="38" r="23"/>
+<path fill="#698c84" d="M0 62l26-11 44 11 26-9v61H0z"/><path d="M0 75l27-15 18 17 19 6 6 10 26 10v11H0z"/>
+<path fill="#fff1d1" d="M27 69l5-41h10l6 45Z"/><path fill="#ae482e" d="M28 58l2-9 16 3 1 9Zm2-19 2-7 11 2 1 7Z"/>
+<path d="M28 31h18v-3h-2v-9h3L37 11l-10 8h3v9h-2Zm5-11h8v8h-8Z" fill-rule="evenodd"/>
+<path stroke="#ffedc4" d="M54 69h27m-19 6h31m-16 8h14M7 96h28m-28 5h21"/></svg>
+<svg viewBox="0 0 96 114" aria-hidden="true" fill="#234936">
+<path fill="#e6dbb5" d="M0 0h96v114H0z"/><circle fill="#c97042" cx="34" cy="33" r="18"/>
+<path fill="#98a27b" d="M0 61l23-20 9 4 34-27 30 35v61H0Z"/><path fill="#577761" d="M0 49l47 27 49-34v72H0Z"/>
+<path fill="#fff1cf" d="M32 82V64l16-13 26 13v16Z"/><path fill="#a84e32" d="M25 66l21-19h19l17 19H55L44 55 32 66Z"/>
+<path d="M38 82V70h7v12zm23-12h6v6h-6ZM0 87l30-10 42 3 24-12v46H0ZM12 21 4 54h4L0 80h24l-8-26h5Zm71 6L73 55h6l-8 21h24l-9-21h6Z"/>
+<path fill="#c3b782" d="M51 79q34 12-18 35h17q41-28 1-35Z"/></svg>
+<svg viewBox="0 0 96 114" aria-hidden="true" fill="#164e63">
+<path fill="#91bfc2" d="M0 0h96v114H0z"/><circle fill="#fff2c5" cx="64" cy="33" r="21"/>
+<path fill="#508997" d="M0 50l44 18 52-24v70H0Z"/><path d="M0 69h96v45H0ZM9 33q7-5 12 1 5-9 15-7-10 2-14 12-6-7-13-6Z"/>
+<path fill="#fff6de" d="M16 72l32-49v48zm36-38 19 35-18 2Z"/><path fill="#ef9f62" d="M11 76h66l-12 9H23Z"/>
+<path stroke="#91bfc2" stroke-width="2" d="M13 91h28m8 0h26m-42 6h32m-55 5h26m24 1h20"/></svg>
+<svg viewBox="0 0 96 114" aria-hidden="true" fill="#332e50">
+<path fill="#514c77" d="M0 0h96v114H0z"/><path fill="#ffdfb3" d="M55 12a23 23 0 1 0 26 30A26 26 0 0 1 55 12ZM14 30l2 6 6 2-6 2-2 6-2-6-6-2 6-2Zm66 20 1 4 5 1-5 2-1 5-2-5-4-2 4-1Z"/>
+<path fill="#ad8491" d="M0 56l40 17 56-16v57H0Z"/><path d="M0 74l28-8 36 20 32-15v43H0Z"/>
+<path fill="#211e36" d="M0 91l19-5 28 8 49-9v29H0zM44 96q-2-9 5-16-6-4-4-14l6 5h8l6-5q2 9-4 14 7 9 5 14Z"/><path stroke="#211e36" fill="none" stroke-width="4" d="M47 95Q29 99 29 83"/></svg>

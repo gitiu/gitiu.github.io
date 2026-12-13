@@ -1,3 +1,4 @@
+import base64
 import json
 import re
 from datetime import datetime
@@ -105,17 +106,24 @@ def render_home(page, config, posts, page_posts, index):
     footer = footer.replace('href="https://www.gitiu.com"', 'href="index.html"')
     articles = [post for post in page_posts if "说说" not in post.get("labels", [])][:4]
     talk = next((post for post in posts if "说说" in post.get("labels", [])), posts[0])
-    comments = sum(int(post.get("commentNum") or 0) for post in posts)
+    article_count = sum("文章" in post.get("labels", []) for post in posts)
+    notes = sum("说说" in post.get("labels", []) for post in posts)
     timeline = ""
     try:
         start = datetime.strptime(config.get("startSite", "10/24/2019"), "%m/%d/%Y")
-        timeline = f'<time class="since" datetime="{start.date()}">始于 {start:%Y.%m.%d}</time><span>第 <b id="days">{(datetime.now()-start).days}</b> 天</span>'
+        timeline = f'<time class="since" datetime="{start.date()}" title="始于 {start:%Y.%m.%d}">相伴 <b id="days">{(datetime.now()-start).days}</b> 天</time>'
     except ValueError:
         pass
 
     def asset(name):
         return journal.asset("../home/" + name)
 
+    headline = escape(config["subTitle"])
+    if headline.endswith("！"):
+        headline = headline[:-1] + '<span>！</span>'
+    # Inline only the seven characters used in the original slogan.
+    fonts = ROOT / "tools" / "home" / "fonts"
+    font = base64.b64encode((fonts / "zcool-xiaowei-heading.woff2").read_bytes()).decode("ascii")
     html = f'''<!DOCTYPE html>
 <html lang="zh-CN" data-color-mode="light">
 <head>
@@ -123,6 +131,8 @@ def render_home(page, config, posts, page_posts, index):
 <style>
 {journal.asset("base.css")}
 {journal.asset("journal.css")}
+/* ZCOOL XiaoWei — SIL OFL 1.1, see /fonts/ZCOOLXiaoWei-OFL.txt */
+@font-face{{font-family:"ZCOOL XiaoWei";src:url(data:font/woff2;base64,{font}) format("woff2");font-display:swap;unicode-range:U+6211,U+6D3B,U+751F,U+7684,U+9047,U+9645,U+FF01}}
 {asset("home.css")}
 </style>
 </head>
@@ -134,11 +144,11 @@ def render_home(page, config, posts, page_posts, index):
 <main id="content" class="gitiu-bento-grid">
   <section class="cover">
     <div class="intro">
-      <span class="kicker">Gitiu’s Journal</span>
-      <h1>{escape(config.get("subTitle", "我的生活际遇").rstrip("！!"))}</h1>
-      <div class="stats"><span>{len(posts)} 条记录</span><span>{comments} 条评论</span>{timeline}</div>
+      <h1>{headline}</h1>
+      <div class="stats"><a href="/tag.html#文章"><b>{article_count}</b> 篇文章</a><a href="/talk.html"><b>{notes}</b> 则说说</a>{timeline}</div>
     </div>
     {asset("lake.svg")}
+    <button id="motion" hidden aria-label="暂停风景动画" title="暂停风景动画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3Z"/><path d="M7 4v16l13-8Z"/></svg></button>
   </section>
   <section class="journal">
     <header><h2>{"最近更新" if not index else "往期文章"}</h2><a href="tag.html#文章">全部文章 ↗</a></header>
@@ -159,6 +169,7 @@ def render_home(page, config, posts, page_posts, index):
 (() => {{
 {asset("home.js")}
 {asset("days.js")}
+{asset("motion.js")}
 }})();
 </script></div>
 </body>
@@ -243,6 +254,8 @@ def update_versions_everywhere():
 
 
 def main():
+    (DOCS / "fonts").mkdir(exist_ok=True)
+    (DOCS / "fonts/ZCOOLXiaoWei-OFL.txt").write_bytes((ROOT / "tools/home/fonts/OFL.txt").read_bytes())
     config = read_json(ROOT / "config.json")
     meta = read_json(DOCS / "gitiu-post-meta.json")
     posts = ordered_posts(meta)

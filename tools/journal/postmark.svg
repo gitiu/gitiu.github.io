@@ -1,0 +1,7 @@
+<svg class="postmark" viewBox="0 0 222 102" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
+<g transform="rotate(-12 155 50)">
+<circle cx="155" cy="50" r="45"/><circle cx="155" cy="50" r="40"/>
+<path d="M117 60h76m-71 5h66m-70-10 21-21 19 17 12-11 21 15Z"/>
+<circle cx="158" cy="36" r="6"/>
+<text stroke="none" fill="currentColor" x="155" y="79" font-size="12" font-family="Georgia" text-anchor="middle" letter-spacing="2">GITIU</text></g>
+<path id="cancel" d="M1 35c27-19 48 18 80 0s36 5 52 1"/><use href="#cancel" y="8"/><use href="#cancel" y="16"/><use href="#cancel" y="24"/></svg>

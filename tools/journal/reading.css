@@ -4,7 +4,7 @@ body:not(.gitiu-link-page) main {flex:1}
 .byline time {font-variant-numeric:tabular-nums}
 .byline a {border-left:1px solid var(--line);padding-left:18px}
 .contents {position:relative;text-align:right;height:0;top:-34px}
-.toc-icon,#cmButton,.code-tools button,.friend-own button {border:1px solid var(--line);background:var(--paper);color:var(--accent)}
+.toc-icon,#cmButton,.code-tools button {border:1px solid var(--line);background:var(--paper);color:var(--accent)}
 #chapters {position:absolute;right:0;top:50px;width:min(100%,320px);padding:12px 20px;text-align:left;max-height:50vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 36px #152c3315;z-index:2}
 #chapters a {display:block;padding:9px}
 .markdown-body {border-top:1px solid var(--line);margin-top:32px;padding:34px 0 18px;font:18px/2 var(--serif);letter-spacing:.025em;text-wrap:pretty}
@@ -24,8 +24,15 @@ pre {overflow:auto;padding:18px;margin:0 0 22px}
 .pl-s,.pl-c1 {color:var(--muted)}
 .pl-c {color:var(--muted)}
 
-#cmButton {display:block;margin:16px auto 22px;min-width:132px}
-#cmButton[hidden] {display:none}
+.discussion {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 20px;margin:14px auto 20px}
+.discussion a,#comment-status {font-size:13px;color:var(--muted)}
+.discussion a {line-height:44px}
+.discussion a:hover {text-decoration:underline}
+#comment-status {text-align:center}
+#cmButton {display:block;min-width:120px;background:var(--ink);color:var(--paper);border:0;border-radius:4px}
+#cmButton:hover {background:var(--accent)}
+#cmButton:disabled {opacity:.7}
+#cmButton.loaded {min-width:auto;background:transparent;color:var(--accent);padding:0;font-size:13px}
 #comments {width:100%}
 .gitiu-about-page .markdown-body {margin-top:0}
 @media(max-width:700px){

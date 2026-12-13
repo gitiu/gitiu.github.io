@@ -1,12 +1,12 @@
 :root {
   --paper:#fffdf6; --ink:#293936; --muted:#626b64; --line:#dbddd4; --accent:#94512d;
-  --horizon:#ffdfb2; --sun:#ec8553; --far:#d7ae87; --mid:#94a89a;
+  --sky:#cdded6; --mist:#f7d6a7; --horizon:#ffdba8; --sun:#e7754e; --far:#d7ac83; --mid:#96ad9a;
   --near:#557a71; --front:#243f3c;
   --serif:Georgia,"Songti SC","Noto Serif CJK SC","SimSun",serif;
 }
 html[data-color-mode=dark],html[data-color-mode=auto][data-gitiu-system-dark=true] {
   --paper:#242b35; --ink:#edece6; --muted:#afb9c4; --line:#393f48; --accent:#eab889;
-  --horizon:#687a97; --sun:#ffedc6; --far:#506380; --mid:#394e68;
+  --sky:#223143; --mist:#718e99; --horizon:#687a97; --sun:#ffedc6; --far:#506380; --mid:#394e68;
   --near:#253950; --front:#101b2c;
 }
 * {box-sizing:border-box}

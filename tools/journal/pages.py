@@ -1,5 +1,6 @@
 """Build standalone journal pages from Gmeek's generated posts."""
 import hashlib
+from functools import lru_cache
 import json
 import re
 from collections import Counter
@@ -29,6 +30,13 @@ def brand():
     logo = asset("../../static/logos/gitiu-cat.svg")
     logo = logo.replace('width="240" height="72"', 'class="gitiu-brand-logo" width="120" height="36"')
     return logo.replace("#30372f", "currentColor").replace("#f1e7d4", "var(--line)").replace("#ad7950", "var(--accent)")
+
+
+@lru_cache(maxsize=1)
+def issues():
+    base = json.loads((HERE.parents[1] / "blogBase.json").read_text(encoding="utf-8"))
+    return {item["postUrl"].lstrip("/"): key[1:] for group in ("postListJson", "singeListJson")
+            for key, item in base.get(group, {}).items() if key.startswith("P") and key[1:].isdigit()}
 
 
 def archive(posts):
@@ -62,28 +70,34 @@ def archive(posts):
 
 
 def friends(body):
-    if 'class="friend-grid"' in body:
-        return body
-    cards = []
+    # Accept both Gmeek's table and our previous build when previewing locally.
+    entries = []
     for row in re.findall(r'<tr>(.*?)</tr>', body, re.S):
         link = re.search(r'<a href="([^"]+)"[^>]*>(.*?)</a>', row)
-        if not link:
-            continue
-        url, name = link.groups()
-        site = urlsplit(unescape(url))
-        if site.scheme not in ("https", "http") or site.hostname in ("gitiu.com", "www.gitiu.com"):
-            continue
-        desc = re.findall(r'<td[^>]*>(.*?)</td>', row)[-1]
-        cards.append(f'''<a class="friend-card" href="{url}" rel="nofollow noopener noreferrer" target="_blank">
-<span class="friend-emblem"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="26" cy="14" r="6"/><path d="M0 29L13 15L25 28L34 20L40 26V40H0Z"/></svg></span>
-<span><strong>{name}</strong><small>{desc}</small><small>{escape(site.hostname or "")}</small></span>↗</a>''')
+        if link:
+            entries.append((*link.groups(), re.findall(r'<td[^>]*>(.*?)</td>', row)[-1]))
     rules = re.search(r'<h3>[^<]*友链申请</h3>(.*)', body, re.S)
+    if 'class="friend-grid"' in body:
+        entries = re.findall(r'<a class="friend-card" href="([^"]+)".*?<strong>(.*?)</strong><small>(.*?)</small>', body, re.S)
+        rules = re.search(r'<div class="friend-rules">(.*?)</div></details>', body, re.S)
+    stamps = re.findall(r'<svg .*?</svg>', asset("stamps.svg.txt"), re.S)
+    cards = []
+    for url, name, desc in entries:
+        site = urlsplit(unescape(url))
+        if site.scheme not in ("https", "http") or not site.hostname or site.hostname in ("gitiu.com", "www.gitiu.com"):
+            continue
+        stamp = stamps[len(cards) % len(stamps)]
+        cards.append(f'''<a class="friend-card" href="{url}" rel="nofollow noopener noreferrer" target="_blank">
+<span class="friend-emblem">{stamp}</span>
+<span class="address"><strong>{name}</strong><small>{desc}</small><small>{escape(site.hostname)}</small></span>
+<span class="visit" aria-hidden="true">↗</span></a>''')
     if not cards or not rules:
         return body
+    details = rules[1].replace("[https://www.gitiu.com](https://www.gitiu.com)", "https://www.gitiu.com/")
     return f'''<div class="friend-grid">{"".join(cards)}</div>
-<details class="friend-application"><summary>交换友链</summary>
-<div class="friend-rules">{rules[1]}</div></details>
-<div class="friend-own">Gitiu’s Blog · www.gitiu.com <button class="gitiu-control" id="copy-site">复制本站信息</button></div>'''
+<div class="exchange"><details class="friend-application"><summary>交换友链</summary>
+<div class="friend-rules">{details}</div></details>
+<button class="gitiu-control" id="copy-site">复制本站信息</button></div>'''
 
 
 def extract_body(source):
@@ -96,7 +110,7 @@ def extract_body(source):
     return body[:match.start()]
 
 
-def reading(source, kind, post, scripts, styles):
+def reading(source, kind, post, scripts, styles, issue):
     body = extract_body(source)
     extras = ""
     tools = ""
@@ -127,8 +141,12 @@ aria-label="文章目录" aria-controls="chapters">目录</button><nav id="chapt
     if 'id="cmButton"' in source:
         repo = re.search(r'(?:data-repo="|setAttribute\("repo",\s*")([^"]+)"', source)
         label = "留言 / 申请友链" if kind == "link" else "评论"
-        comments = f'''<button id="cmButton" class="gitiu-control" data-repo="{escape(repo[1])}">{label}</button>
-<div id="comments"></div>'''
+        number = f' data-issue="{issue}"' if issue else ""
+        target = f"issues/{issue}" if issue else "issues"
+        comments = f'''<div class="discussion"><button id="cmButton" class="gitiu-control" data-repo="{escape(repo[1])}"{number}>{label}</button>
+<a href="https://github.com/{escape(repo[1])}/{target}" target="_blank" rel="noopener noreferrer">历史留言 · GitHub ↗</a></div>
+<div role="status" id="comment-status"></div>
+<div id="comments" class="giscus"></div>'''
     info = ""
     if post:
         tags = "".join(f'<a href="/tag.html#{quote(tag)}">{escape(tag)}</a>' for tag in post["labels"])
@@ -165,11 +183,13 @@ def render(path, kind, posts, timeline, bootstrap):
         content = timeline
         styles.append(asset("talk.css"))
     else:
-        content = reading(source, kind, post, scripts, styles)
+        url = ("post/" if kind == "post" else "") + path.name
+        content = reading(source, kind, post, scripts, styles, issues().get(url))
     links = []
     for slug, label in [("tag","归档"), ("talk","说说"), ("link","友链"), ("about","关于")]:
         active = ' aria-current="page"' if kind == slug else ''
         links.append(f'<a href="/{slug}.html"{active}>{label}</a>')
+    illustration = asset("postmark.svg" if kind == "link" else "ridge.svg")
     page_class = "gitiu-post-page " if kind in ("about", "link") else ""
     html = f'''<!DOCTYPE html>
 <html lang="zh-CN" data-color-mode="light">
@@ -185,7 +205,7 @@ def render(path, kind, posts, timeline, bootstrap):
 <nav aria-label="探索博客">{"".join(links)}{asset("theme.html")}</nav>
 </header>
 <main id="content">
-<div class="heading"><div><span>{caption}</span><h1 class="postTitle">{title}</h1></div>{asset("ridge.svg")}</div>
+<div class="heading"><div><span>{caption}</span><h1 class="postTitle">{title}</h1></div>{illustration}</div>
 {content}
 </main>
 <div id="footer">{footer}</div>

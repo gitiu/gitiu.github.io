@@ -18,90 +18,9 @@
 <meta property="og:image" content="/cat.svg">
 <title>Gitiu's Blog</title>
 <style>
-:root {
-  --paper:#fffdf6; --ink:#293936; --muted:#626b64; --line:#dbddd4; --accent:#94512d;
-  --horizon:#ffdfb2; --sun:#ec8553; --far:#d7ae87; --mid:#94a89a;
-  --near:#557a71; --front:#243f3c;
-  --serif:Georgia,"Songti SC","Noto Serif CJK SC","SimSun",serif;
-}
-html[data-color-mode=dark],html[data-color-mode=auto][data-gitiu-system-dark=true] {
-  --paper:#242b35; --ink:#edece6; --muted:#afb9c4; --line:#393f48; --accent:#eab889;
-  --horizon:#687a97; --sun:#ffedc6; --far:#506380; --mid:#394e68;
-  --near:#253950; --front:#101b2c;
-}
-* {box-sizing:border-box}
-body {margin:0 auto;color:var(--ink);font:15px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-h1,h2,p {margin:0}
-a,button {color:inherit;text-decoration:none;cursor:pointer;transition:color .18s}
-a:hover,button:hover {color:var(--accent)}
-:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
-#theme :is(.dark,.auto),#theme:is([data-mode=dark],[data-mode=auto]) .light {display:none}
-#theme[data-mode=dark] .dark,#theme[data-mode=auto] .auto {display:block}
-body {max-width:988px;padding:24px 36px;overflow-wrap:anywhere}
-button,input {font:inherit;color:inherit}
-button {background:none;border:0}
-.gitiu-control {border-radius:11px;min-height:44px;padding:0 16px;font-size:14px}
-#header,#header nav,.heading,#footer,.byline {display:flex;align-items:center}
-#header,#footer,.heading {justify-content:space-between}
-#header {border-bottom:1px solid var(--line);padding-bottom:18px}
-#header nav {gap:clamp(16px,3vw,36px)}
-#header a {display:grid;align-items:center;min-height:44px}
-#header a[aria-current],.byline a {color:var(--accent)}
-#header a[aria-current] {text-decoration:underline;text-underline-offset:9px}
-#theme {width:44px;padding:0}
-#theme svg {width:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
-#footer {margin-top:24px;padding:22px 0 8px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
-@media(max-width:700px){
-  body {padding:14px 20px 20px}
-  #header {padding-bottom:10px}
-  #header nav {font-size:14px;gap:clamp(9px,3vw,18px)}
-  #buttonHome .gitiu-brand-logo {width:22vw;height:auto}
-  #theme {margin:0 -9px 0 -6px}
-  #footer {display:block;text-align:center;line-height:2}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none}}
-body {max-width:1136px}
-main {display:grid;grid-template-columns:minmax(0,1fr) 29%;column-gap:6%;align-items:start}
-.cover {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin:30px 0 34px;background:var(--paper);border-radius:18px;overflow:hidden}
-.intro {padding:26px 0 26px 5%;position:relative;z-index:1;white-space:nowrap}
-.kicker {font:italic 21px Georgia;color:var(--accent)}
-h1 {font:700 clamp(32px,4vw,48px)/1.35 var(--serif);margin:14px 0 26px;letter-spacing:.12em}
-.stats {display:flex;gap:16px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.stats b {font-weight:500}
-.lake {width:51%;margin:-2% 0 -1% -6%;mask-image:linear-gradient(90deg,transparent,#000 32%)}
-.journal header,aside header,.extras,.gitiu-post-meta {display:flex;align-items:center;justify-content:space-between}
-.journal header,aside header {font-size:13px;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:12px}
-.journal h2,aside header span:first-child {font:600 16px/2 system-ui;letter-spacing:.12em;color:var(--ink)}
-.journal header a {line-height:44px;margin:-6px 0}
-.gitiu-post-item {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:22px 0;overflow-wrap:anywhere}
-.gitiu-post-item+.gitiu-post-item {border-top:1px solid var(--line)}
-.gitiu-post-item h2 {font:700 clamp(21px,2vw,25px)/1.4 var(--serif);letter-spacing:.04em}
-.gitiu-post-item p {color:var(--muted);margin-top:8px;font-size:14px;line-height:1.9}
-.gitiu-post-meta {align-self:start;flex-direction:column-reverse;align-items:end;gap:10px;font-size:12px;color:var(--accent);padding-top:6px}
-time,.gitiu-label-date {font:13px system-ui;letter-spacing:.04em;color:var(--muted)}
-.gitiu-quick-card {display:block;overflow-wrap:anywhere}
-.gitiu-quick-card p {margin:32px 0 14px;font:24px/1.65 var(--serif)}
-.extras {margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
-.extras a {padding:0;display:flex;gap:9px;align-items:center;color:var(--muted)}
-.extras svg {width:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
-.extras a:hover {color:var(--accent)}
-@media(max-width:960px){.since {display:none}}
-@media(max-width:760px){
-  main {display:block}
-  .cover {margin:18px 0 24px}
-  .kicker {font-size:clamp(14px,3.6vw,19px)}
-  h1 {font-size:5.2vw;letter-spacing:.05em;margin:6px 0 12px}
-  .stats {font-size:12px;gap:12px}
-  .intro {width:43%;padding:18px 0 18px 5%}
-  .stats>span:nth-child(2) {display:none}
-  .lake {width:57%;margin-left:-10%;align-self:end}
-  .gitiu-post-item {display:block;padding:17px 0}
-  .gitiu-post-item p {margin:6px 0}
-  .gitiu-post-meta {flex-direction:row-reverse;justify-content:flex-end;gap:12px}
-  aside {margin-top:26px}
-  .gitiu-quick-card p {margin:16px 0 8px;font-size:21px}
-}
-@media(max-width:360px){.stats {font-size:11px;gap:6px}}
+:root{--paper:#fffdf6;--ink:#293936;--muted:#626b64;--line:#dbddd4;--accent:#94512d;--horizon:#ffdfb2;--sun:#ec8553;--far:#d7ae87;--mid:#94a89a;--near:#557a71;--front:#243f3c;--serif:Georgia,"Songti SC","Noto Serif CJK SC","SimSun",serif}html[data-color-mode=dark],html[data-color-mode=auto][data-gitiu-system-dark=true]{--paper:#242b35;--ink:#edece6;--muted:#afb9c4;--line:#393f48;--accent:#eab889;--horizon:#687a97;--sun:#ffedc6;--far:#506380;--mid:#394e68;--near:#253950;--front:#101b2c}*{box-sizing:border-box}body{margin:0 auto;color:var(--ink);font:15px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}h1,h2,p{margin:0}a,button{color:inherit;text-decoration:none;cursor:pointer;transition:color .18s}a:hover,button:hover{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}#theme :is(.dark,.auto),#theme:is([data-mode=dark],[data-mode=auto]) .light{display:none}#theme[data-mode=dark] .dark,#theme[data-mode=auto] .auto{display:block}
+body{max-width:988px;padding:24px 36px;overflow-wrap:anywhere}button,input{font:inherit;color:inherit}button{background:none;border:0}.gitiu-control{border-radius:11px;min-height:44px;padding:0 16px;font-size:14px}#header,#header nav,.heading,#footer,.byline{display:flex;align-items:center}#header,#footer,.heading{justify-content:space-between}#header{border-bottom:1px solid var(--line);padding-bottom:18px}#header nav{gap:clamp(16px,3vw,36px)}#header a{display:grid;align-items:center;min-height:44px}#header a[aria-current],.byline a{color:var(--accent)}#header a[aria-current]{text-decoration:underline;text-underline-offset:9px}#theme{width:44px;padding:0}#theme svg{width:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}#footer{margin-top:24px;padding:22px 0 8px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}@media(max-width:700px){body{padding:14px 20px 20px}#header{padding-bottom:10px}#header nav{font-size:14px;gap:clamp(9px,3vw,18px)}#buttonHome .gitiu-brand-logo{width:22vw;height:auto}#theme{margin:0 -9px 0 -6px}#footer{display:block;text-align:center;line-height:2}}@media(prefers-reduced-motion:reduce){*{transition:none}}
+body{max-width:1136px}main{display:grid;grid-template-columns:minmax(0,1fr) 29%;column-gap:6%;align-items:start}.cover{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin:30px 0 34px;background:var(--paper);border-radius:18px;overflow:hidden}.intro{padding:26px 0 26px 5%;position:relative;z-index:1;white-space:nowrap}.kicker{font:italic 21px Georgia;color:var(--accent)}h1{font:700 clamp(32px,4vw,48px)/1.35 var(--serif);margin:14px 0 26px;letter-spacing:.12em}.stats{display:flex;gap:16px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}.stats b{font-weight:500}.lake{width:51%;margin:-2% 0 -1% -6%;mask-image:linear-gradient(90deg,transparent,#000 32%)}.journal header,aside header,.extras,.gitiu-post-meta{display:flex;align-items:center;justify-content:space-between}.journal header,aside header{font-size:13px;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:12px}.journal h2,aside header span:first-child{font:600 16px/2 system-ui;letter-spacing:.12em;color:var(--ink)}.journal header a{line-height:44px;margin:-6px 0}.gitiu-post-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:22px 0;overflow-wrap:anywhere}.gitiu-post-item+.gitiu-post-item{border-top:1px solid var(--line)}.gitiu-post-item h2{font:700 clamp(21px,2vw,25px)/1.4 var(--serif);letter-spacing:.04em}.gitiu-post-item p{color:var(--muted);margin-top:8px;font-size:14px;line-height:1.9}.gitiu-post-meta{align-self:start;flex-direction:column-reverse;align-items:end;gap:10px;font-size:12px;color:var(--accent);padding-top:6px}time,.gitiu-label-date{font:13px system-ui;letter-spacing:.04em;color:var(--muted)}.gitiu-quick-card{display:block;overflow-wrap:anywhere}.gitiu-quick-card p{margin:32px 0 14px;font:24px/1.65 var(--serif)}.extras{margin-top:30px;border-top:1px solid var(--line);padding-top:12px}.extras a{padding:0;display:flex;gap:9px;align-items:center;color:var(--muted)}.extras svg{width:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}.extras a:hover{color:var(--accent)}@media(max-width:960px){.since{display:none}}@media(max-width:760px){main{display:block}.cover{margin:18px 0 24px}.kicker{font-size:clamp(14px,3.6vw,19px)}h1{font-size:5.2vw;letter-spacing:.05em;margin:6px 0 12px}.stats{font-size:12px;gap:12px}.intro{width:43%;padding:18px 0 18px 5%}.stats>span:nth-child(2){display:none}.lake{width:57%;margin-left:-10%;align-self:end}.gitiu-post-item{display:block;padding:17px 0}.gitiu-post-item p{margin:6px 0}.gitiu-post-meta{flex-direction:row-reverse;justify-content:flex-end;gap:12px}aside{margin-top:26px}.gitiu-quick-card p{margin:16px 0 8px;font-size:21px}}@media(max-width:360px){.stats{font-size:11px;gap:6px}}
 </style>
 </head>
 <body class="gitiu-home">
@@ -187,48 +106,11 @@ time,.gitiu-label-date {font:13px system-ui;letter-spacing:.04em;color:var(--mut
 </div>
 <script>
 (() => {
-const root = document.documentElement;
-const system = matchMedia('(prefers-color-scheme: dark)');
-const toggle = document.querySelector('#theme');
-
-const choice = new URLSearchParams(location.search).get('logo');
-const alternate = ['seal', 'fold'].includes(choice) && new Image(120, 36);
-if (alternate) {
-  alternate.className = 'gitiu-brand-logo';
-  alternate.alt = 'Gitiu';
-  document.querySelector('.gitiu-brand-logo').replaceWith(alternate);
-}
-
-function syncTheme() {
-  const mode = root.dataset.colorMode;
-  root.dataset.gitiuSystemDark = system.matches;
-  const dark = mode === 'dark' || (mode === 'auto' && system.matches);
-  if (alternate) alternate.src = '/logos/gitiu-' + choice + (dark ? '-dark' : '') + '.svg';
-  toggle.dataset.mode = mode;
-  toggle.title = '切换主题';
-  toggle.ariaDescription = '当前' + {light:'浅色', dark:'深色', auto:'跟随系统'}[mode];
-}
-toggle.addEventListener('click', () => {
-  const next = {light:'dark', dark:'auto', auto:'light'}[root.dataset.colorMode];
-  root.dataset.colorMode = next;
-  try { localStorage.setItem('meek_theme', next); } catch {}
-  syncTheme();
-});
-system.addEventListener('change', syncTheme);
-syncTheme();
-
-const today = new Date();
-document.querySelector('#copyrightYear').textContent = today.getFullYear();
-window.__gitiuBentoReady = 'journal';
-
-if ('serviceWorker' in navigator) addEventListener('load', () => {
-  requestAnimationFrame(() => requestAnimationFrame(() => import('/journal-nav.js').catch(() => {})));
-}, {once:true});
-const since = document.querySelector('time.since');
-if (since) {
-  const midnight = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
-  document.querySelector('#days').textContent = Math.floor((midnight - Date.parse(since.dateTime)) / 86400000);
-}
+const root=document.documentElement;const system=matchMedia('(prefers-color-scheme: dark)');const toggle=document.querySelector('#theme');const choice=new URLSearchParams(location.search).get('logo');const alternate=['seal','fold'].includes(choice)&&new Image(120,36);if(alternate){alternate.className='gitiu-brand-logo';alternate.alt='Gitiu';document.querySelector('.gitiu-brand-logo').replaceWith(alternate);}
+function syncTheme(){const mode=root.dataset.colorMode;root.dataset.gitiuSystemDark=system.matches;const dark=mode==='dark'||(mode==='auto'&&system.matches);if(alternate)alternate.src='/logos/gitiu-'+choice+(dark?'-dark':'')+'.svg';toggle.dataset.mode=mode;toggle.title='切换主题';toggle.ariaDescription='当前'+{light:'浅色',dark:'深色',auto:'跟随系统'}[mode];}
+toggle.addEventListener('click',()=>{const next={light:'dark',dark:'auto',auto:'light'}[root.dataset.colorMode];root.dataset.colorMode=next;try{localStorage.setItem('meek_theme',next);}catch{}
+syncTheme();});system.addEventListener('change',syncTheme);syncTheme();const today=new Date();document.querySelector('#copyrightYear').textContent=today.getFullYear();window.__gitiuBentoReady='journal';if('serviceWorker'in navigator)addEventListener('load',()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>import('/journal-nav.js').catch(()=>{})));},{once:true});
+const since=document.querySelector('time.since');if(since){const midnight=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate());document.querySelector('#days').textContent=Math.floor((midnight-Date.parse(since.dateTime))/86400000);}
 })();
 </script></div>
 </body>

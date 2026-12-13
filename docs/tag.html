@@ -13,82 +13,10 @@
 <meta name="description" content="Gitiu's Blog search page">
 <title>文章归档 · Gitiu’s Blog</title>
 <style>
-:root {
-  --paper:#fffdf6; --ink:#293936; --muted:#626b64; --line:#dbddd4; --accent:#94512d;
-  --horizon:#ffdfb2; --sun:#ec8553; --far:#d7ae87; --mid:#94a89a;
-  --near:#557a71; --front:#243f3c;
-  --serif:Georgia,"Songti SC","Noto Serif CJK SC","SimSun",serif;
-}
-html[data-color-mode=dark],html[data-color-mode=auto][data-gitiu-system-dark=true] {
-  --paper:#242b35; --ink:#edece6; --muted:#afb9c4; --line:#393f48; --accent:#eab889;
-  --horizon:#687a97; --sun:#ffedc6; --far:#506380; --mid:#394e68;
-  --near:#253950; --front:#101b2c;
-}
-* {box-sizing:border-box}
-body {margin:0 auto;color:var(--ink);font:15px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-h1,h2,p {margin:0}
-a,button {color:inherit;text-decoration:none;cursor:pointer;transition:color .18s}
-a:hover,button:hover {color:var(--accent)}
-:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
-#theme :is(.dark,.auto),#theme:is([data-mode=dark],[data-mode=auto]) .light {display:none}
-#theme[data-mode=dark] .dark,#theme[data-mode=auto] .auto {display:block}
-body {max-width:988px;padding:24px 36px;overflow-wrap:anywhere}
-button,input {font:inherit;color:inherit}
-button {background:none;border:0}
-.gitiu-control {border-radius:11px;min-height:44px;padding:0 16px;font-size:14px}
-#header,#header nav,.heading,#footer,.byline {display:flex;align-items:center}
-#header,#footer,.heading {justify-content:space-between}
-#header {border-bottom:1px solid var(--line);padding-bottom:18px}
-#header nav {gap:clamp(16px,3vw,36px)}
-#header a {display:grid;align-items:center;min-height:44px}
-#header a[aria-current],.byline a {color:var(--accent)}
-#header a[aria-current] {text-decoration:underline;text-underline-offset:9px}
-#theme {width:44px;padding:0}
-#theme svg {width:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
-#footer {margin-top:24px;padding:22px 0 8px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
-@media(max-width:700px){
-  body {padding:14px 20px 20px}
-  #header {padding-bottom:10px}
-  #header nav {font-size:14px;gap:clamp(9px,3vw,18px)}
-  #buttonHome .gitiu-brand-logo {width:22vw;height:auto}
-  #theme {margin:0 -9px 0 -6px}
-  #footer {display:block;text-align:center;line-height:2}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none}}
-.heading {padding:48px 0 32px;gap:18px;align-items:end}
-.heading span {font:italic 17px Georgia;letter-spacing:.06em;color:var(--accent)}
-.postTitle {font:700 clamp(30px,4vw,44px)/1.4 var(--serif);letter-spacing:.06em;margin-top:8px;text-wrap:balance}
-.ridge {width:24%;flex:none;clip-path:inset(0 0 6% round 0 0 4px 4px)}
-@media(max-width:700px){
-  .heading {padding:32px 0 24px;gap:8px}
-  .heading span {font-size:15px}
-  .ridge {width:31%}
-}
-.gitiu-archive-search,.filters,#taglabel,.SideNav-item {display:flex;align-items:center}
-.gitiu-archive-search {background:var(--paper);padding:5px;border:1px solid var(--line);border-radius:15px}
-input {flex:1;min-width:0;background:none;border:0;padding:10px 14px}
-.primary {color:var(--paper);background:var(--ink);padding-inline:24px}
-.primary:hover {color:var(--paper);background:var(--accent)}
-.filters {justify-content:space-between;flex-wrap:wrap;margin:16px 0 26px;gap:10px;color:var(--muted);font-size:13px}
-#taglabel {gap:6px;flex-wrap:wrap}
-#taglabel button {padding:0 13px}
-#taglabel button[aria-pressed=true] {background:var(--line);color:var(--ink)}
-small {color:var(--muted);font:13px system-ui}
-.archive-group:not([hidden]) {display:grid;grid-template-columns:18% 1fr;border-top:1px solid var(--line);padding:16px 0 26px}
-.gitiu-archive-year {font:italic 32px/1.8 Georgia;color:var(--accent)}
-.SideNav-item {gap:24px;padding:13px 0;border-bottom:1px solid var(--line)}
-.lists:last-child a {border-bottom:0}
-time {color:var(--muted);font:15px Georgia;letter-spacing:.05em}
-.listTitle {flex:1;font:600 19px/1.6 var(--serif)}
-@media(max-width:700px){
- .archive-group:not([hidden]) {display:block;padding:10px 0}
- .gitiu-archive-year {font-size:26px}
- #taglabel {gap:0}
- #taglabel button {padding:0 9px}
- .SideNav-item {gap:12px}
- .listTitle {font-size:17px}
- .SideNav-item small {font-size:12px;max-width:20%}
-}
+:root{--paper:#fffdf6;--ink:#293936;--muted:#626b64;--line:#dbddd4;--accent:#94512d;--horizon:#ffdfb2;--sun:#ec8553;--far:#d7ae87;--mid:#94a89a;--near:#557a71;--front:#243f3c;--serif:Georgia,"Songti SC","Noto Serif CJK SC","SimSun",serif}html[data-color-mode=dark],html[data-color-mode=auto][data-gitiu-system-dark=true]{--paper:#242b35;--ink:#edece6;--muted:#afb9c4;--line:#393f48;--accent:#eab889;--horizon:#687a97;--sun:#ffedc6;--far:#506380;--mid:#394e68;--near:#253950;--front:#101b2c}*{box-sizing:border-box}body{margin:0 auto;color:var(--ink);font:15px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}h1,h2,p{margin:0}a,button{color:inherit;text-decoration:none;cursor:pointer;transition:color .18s}a:hover,button:hover{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}#theme :is(.dark,.auto),#theme:is([data-mode=dark],[data-mode=auto]) .light{display:none}#theme[data-mode=dark] .dark,#theme[data-mode=auto] .auto{display:block}
+body{max-width:988px;padding:24px 36px;overflow-wrap:anywhere}button,input{font:inherit;color:inherit}button{background:none;border:0}.gitiu-control{border-radius:11px;min-height:44px;padding:0 16px;font-size:14px}#header,#header nav,.heading,#footer,.byline{display:flex;align-items:center}#header,#footer,.heading{justify-content:space-between}#header{border-bottom:1px solid var(--line);padding-bottom:18px}#header nav{gap:clamp(16px,3vw,36px)}#header a{display:grid;align-items:center;min-height:44px}#header a[aria-current],.byline a{color:var(--accent)}#header a[aria-current]{text-decoration:underline;text-underline-offset:9px}#theme{width:44px;padding:0}#theme svg{width:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}#footer{margin-top:24px;padding:22px 0 8px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}@media(max-width:700px){body{padding:14px 20px 20px}#header{padding-bottom:10px}#header nav{font-size:14px;gap:clamp(9px,3vw,18px)}#buttonHome .gitiu-brand-logo{width:22vw;height:auto}#theme{margin:0 -9px 0 -6px}#footer{display:block;text-align:center;line-height:2}}@media(prefers-reduced-motion:reduce){*{transition:none}}
+.heading{padding:48px 0 32px;gap:18px;align-items:end}.heading span{font:italic 17px Georgia;letter-spacing:.06em;color:var(--accent)}.postTitle{font:700 clamp(30px,4vw,44px)/1.4 var(--serif);letter-spacing:.06em;margin-top:8px;text-wrap:balance}.ridge{width:24%;flex:none;clip-path:inset(0 0 6% round 0 0 4px 4px)}@media(max-width:700px){.heading{padding:32px 0 24px;gap:8px}.heading span{font-size:15px}.ridge{width:31%}}
+.gitiu-archive-search,.filters,#taglabel,.SideNav-item{display:flex;align-items:center}.gitiu-archive-search{background:var(--paper);padding:5px;border:1px solid var(--line);border-radius:15px}input{flex:1;min-width:0;background:none;border:0;padding:10px 14px}.primary{color:var(--paper);background:var(--ink);padding-inline:24px}.primary:hover{color:var(--paper);background:var(--accent)}.filters{justify-content:space-between;flex-wrap:wrap;margin:16px 0 26px;gap:10px;color:var(--muted);font-size:13px}#taglabel{gap:6px;flex-wrap:wrap}#taglabel button{padding:0 13px}#taglabel button[aria-pressed=true]{background:var(--line);color:var(--ink)}small{color:var(--muted);font:13px system-ui}.archive-group:not([hidden]){display:grid;grid-template-columns:18% 1fr;border-top:1px solid var(--line);padding:16px 0 26px}.gitiu-archive-year{font:italic 32px/1.8 Georgia;color:var(--accent)}.SideNav-item{gap:24px;padding:13px 0;border-bottom:1px solid var(--line)}.lists:last-child a{border-bottom:0}time{color:var(--muted);font:15px Georgia;letter-spacing:.05em}.listTitle{flex:1;font:600 19px/1.6 var(--serif)}@media(max-width:700px){.archive-group:not([hidden]){display:block;padding:10px 0}.gitiu-archive-year{font-size:26px}#taglabel{gap:0}#taglabel button{padding:0 9px}.SideNav-item{gap:12px}.listTitle{font-size:17px}.SideNav-item small{font-size:12px;max-width:20%}}
 </style>
 </head>
 <body class="gitiu-tag-page">
@@ -124,90 +52,15 @@ time {color:var(--muted);font:15px Georgia;letter-spacing:.05em}
     <span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
 </div></div>
 <script type="module">
-const root = document.documentElement;
-const system = matchMedia('(prefers-color-scheme: dark)');
-const toggle = document.querySelector('#theme');
-
-const choice = new URLSearchParams(location.search).get('logo');
-const alternate = ['seal', 'fold'].includes(choice) && new Image(120, 36);
-if (alternate) {
-  alternate.className = 'gitiu-brand-logo';
-  alternate.alt = 'Gitiu';
-  document.querySelector('.gitiu-brand-logo').replaceWith(alternate);
-}
-
-function syncTheme() {
-  const mode = root.dataset.colorMode;
-  root.dataset.gitiuSystemDark = system.matches;
-  const dark = mode === 'dark' || (mode === 'auto' && system.matches);
-  if (alternate) alternate.src = '/logos/gitiu-' + choice + (dark ? '-dark' : '') + '.svg';
-  toggle.dataset.mode = mode;
-  toggle.title = '切换主题';
-  toggle.ariaDescription = '当前' + {light:'浅色', dark:'深色', auto:'跟随系统'}[mode];
-}
-toggle.addEventListener('click', () => {
-  const next = {light:'dark', dark:'auto', auto:'light'}[root.dataset.colorMode];
-  root.dataset.colorMode = next;
-  try { localStorage.setItem('meek_theme', next); } catch {}
-  syncTheme();
-});
-system.addEventListener('change', syncTheme);
-syncTheme();
-
-const today = new Date();
-document.querySelector('#copyrightYear').textContent = today.getFullYear();
-window.__gitiuBentoReady = 'journal';
-
-if ('serviceWorker' in navigator) addEventListener('load', () => {
-  requestAnimationFrame(() => requestAnimationFrame(() => import('/journal-nav.js').catch(() => {})));
-}, {once:true});
-const form = document.querySelector('.gitiu-archive-search');
-const input = form.querySelector('input');
-const filters = [...document.querySelectorAll('#taglabel button')];
-const rows = [...document.querySelectorAll('.lists')].map(el => ({
-  el, title: el.querySelector('.listTitle').textContent.toLocaleLowerCase(),
-  labels: JSON.parse(el.dataset.labels)
-}));
-
-function filterArchive() {
-  let value = '';
-  try { value = decodeURIComponent(location.hash.slice(1)); } catch {}
-  const params = new URLSearchParams(location.search);
-  const category = filters.find(btn => btn.dataset.label === value);
-  const query = params.get('q') ?? (category ? '' : value);
-  const selected = query ? null : category || filters[0];
-  input.value = query;
-  const needle = query.toLocaleLowerCase();
-  let count = 0;
-  for (const row of rows) {
-    const matches = query ? row.title.includes(needle) :
-      selected === filters[0] || row.labels.includes(selected.dataset.label);
-    row.el.hidden = !matches;
-    if (matches) count++;
-  }
-  for (const filter of filters) filter.setAttribute('aria-pressed', String(filter === selected));
-  for (const group of document.querySelectorAll('.archive-group')) {
-    group.hidden = !group.querySelector('.lists:not([hidden])');
-  }
-  document.querySelector('.notFind').hidden = count > 0;
-  document.querySelector('[role=status]').textContent = query ? '找到 ' + count + ' 条记录' : '共 ' + count + ' 条记录';
-}
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  const query = input.value.trim();
-  history.pushState(null, '', location.pathname + (query ? '?q=' + encodeURIComponent(query) : ''));
-  filterArchive();
-});
-input.addEventListener('search', () => { if (!input.value) form.requestSubmit(); });
-filters.forEach(btn => btn.addEventListener('click', () => {
-  history.pushState(null, '', location.pathname + '#' + encodeURIComponent(btn.dataset.label));
-  filterArchive();
-}));
-window.addEventListener('popstate', filterArchive);
-window.addEventListener('hashchange', filterArchive);
-filterArchive();
-
-if (new URLSearchParams(location.search).has('search')) input.focus();
+const root=document.documentElement;const system=matchMedia('(prefers-color-scheme: dark)');const toggle=document.querySelector('#theme');const choice=new URLSearchParams(location.search).get('logo');const alternate=['seal','fold'].includes(choice)&&new Image(120,36);if(alternate){alternate.className='gitiu-brand-logo';alternate.alt='Gitiu';document.querySelector('.gitiu-brand-logo').replaceWith(alternate);}
+function syncTheme(){const mode=root.dataset.colorMode;root.dataset.gitiuSystemDark=system.matches;const dark=mode==='dark'||(mode==='auto'&&system.matches);if(alternate)alternate.src='/logos/gitiu-'+choice+(dark?'-dark':'')+'.svg';toggle.dataset.mode=mode;toggle.title='切换主题';toggle.ariaDescription='当前'+{light:'浅色',dark:'深色',auto:'跟随系统'}[mode];}
+toggle.addEventListener('click',()=>{const next={light:'dark',dark:'auto',auto:'light'}[root.dataset.colorMode];root.dataset.colorMode=next;try{localStorage.setItem('meek_theme',next);}catch{}
+syncTheme();});system.addEventListener('change',syncTheme);syncTheme();const today=new Date();document.querySelector('#copyrightYear').textContent=today.getFullYear();window.__gitiuBentoReady='journal';if('serviceWorker'in navigator)addEventListener('load',()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>import('/journal-nav.js').catch(()=>{})));},{once:true});
+const form=document.querySelector('.gitiu-archive-search');const input=form.querySelector('input');const filters=[...document.querySelectorAll('#taglabel button')];const rows=[...document.querySelectorAll('.lists')].map(el=>({el,title:el.querySelector('.listTitle').textContent.toLocaleLowerCase(),labels:JSON.parse(el.dataset.labels)}));function filterArchive(){let value='';try{value=decodeURIComponent(location.hash.slice(1));}catch{}
+const params=new URLSearchParams(location.search);const category=filters.find(btn=>btn.dataset.label===value);const query=params.get('q')??(category?'':value);const selected=query?null:category||filters[0];input.value=query;const needle=query.toLocaleLowerCase();let count=0;for(const row of rows){const matches=query?row.title.includes(needle):selected===filters[0]||row.labels.includes(selected.dataset.label);row.el.hidden=!matches;if(matches)count++;}
+for(const filter of filters)filter.setAttribute('aria-pressed',String(filter===selected));for(const group of document.querySelectorAll('.archive-group')){group.hidden=!group.querySelector('.lists:not([hidden])');}
+document.querySelector('.notFind').hidden=count>0;document.querySelector('[role=status]').textContent=query?'找到 '+count+' 条记录':'共 '+count+' 条记录';}
+form.addEventListener('submit',event=>{event.preventDefault();const query=input.value.trim();history.pushState(null,'',location.pathname+(query?'?q='+encodeURIComponent(query):''));filterArchive();});input.addEventListener('search',()=>{if(!input.value)form.requestSubmit();});filters.forEach(btn=>btn.addEventListener('click',()=>{history.pushState(null,'',location.pathname+'#'+encodeURIComponent(btn.dataset.label));filterArchive();}));window.addEventListener('popstate',filterArchive);window.addEventListener('hashchange',filterArchive);filterArchive();if(new URLSearchParams(location.search).has('search'))input.focus();
 </script>
 </body>
 </html>

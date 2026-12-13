@@ -10,7 +10,6 @@ BENTO_VERSION = "20260910m"
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 
-HOME = ROOT / "tools" / "home"
 sys.path.insert(0, str(ROOT / "tools"))
 from journal import pages as journal
 
@@ -115,7 +114,7 @@ def render_home(page, config, posts, page_posts, index):
         pass
 
     def asset(name):
-        return (HOME / name).read_text(encoding="utf-8").strip()
+        return journal.asset("../home/" + name)
 
     html = f'''<!DOCTYPE html>
 <html lang="zh-CN" data-color-mode="light">

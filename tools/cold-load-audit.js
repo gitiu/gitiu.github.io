@@ -46,6 +46,10 @@ async page => {
         const resources = performance.getEntriesByType('resource');
         const first = document.querySelector('#postBody img');
         return {
+          inlineLead: first?.currentSrc.startsWith('data:image/avif') || false,
+          duplicateLead: first && resources.some(e => e.name === first.src ||
+            [...first.closest('picture')?.querySelectorAll('source[media]') || []]
+              .some(source => source.srcset.startsWith('/') && e.name === new URL(source.srcset, location.href).href)),
           path: location.pathname,
           fcp: performance.getEntriesByName('first-contentful-paint')[0].startTime,
           lcp: window.lastPaint,
@@ -59,6 +63,8 @@ async page => {
       });
       if (errors.length || sample.prefetch || sample.worker || !sample.bytes || !sample.content)
         throw Error(JSON.stringify({sample, errors}));
+      if (route === '/post/12.html' && (!sample.inlineLead || sample.duplicateLead))
+        throw Error('Expected one inline lead photo: ' + JSON.stringify(sample));
       results.push(sample);
     } finally {
       await context.close();

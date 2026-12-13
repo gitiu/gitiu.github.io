@@ -56,7 +56,7 @@ jobs:
         run: |
           pip install --upgrade pip
           pip install -r /opt/Gmeek/requirements.txt
-          pip install "Pillow>=10,<11"
+          pip install -r "$GITHUB_WORKSPACE/tools/requirements.txt"
 
       - name: Generate new html
         run: |

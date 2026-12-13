@@ -1,3 +1,4 @@
+import base64
 import hashlib
 import json
 import re
@@ -10,6 +11,7 @@ from html.parser import HTMLParser
 from io import BytesIO
 from pathlib import Path
 
+import pillow_avif  # Register AVIF with Pillow 10.
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 
@@ -322,6 +324,28 @@ def update_attrs(attrs, entry, original_url, image_index, is_optimizable):
     return next_attrs
 
 
+def inline_lead(variants):
+    # Only inline a real reading-size photo when it saves at least half the bytes.
+    # Keep the responsive WebP fallback for unsupported browsers and large displays.
+    ordered = sorted(variants, key=lambda item: item["width"])
+    small, large = ordered[0], ordered[-1]
+    if small["width"] != 800 or small["height"] > 1200:
+        return ""
+    source = DOCS / large["path"].lstrip("/")
+    with Image.open(source) as image:
+        if image.mode != "RGB":
+            return ""
+        resized = image.resize((small["width"], small["height"]), resample_filter())
+        buffer = BytesIO()
+        resized.save(buffer, "AVIF", quality=48, speed=5)
+    encoded = base64.b64encode(buffer.getvalue()).decode("ascii")
+    original_size = (DOCS / small["path"].lstrip("/")).stat().st_size
+    if len(encoded) > min(32768, original_size // 2):
+        return ""
+    return ('<source type="image/avif" media="(max-width: 480px), (max-resolution: 1dppx)" '
+            f'srcset="data:image/avif;base64,{encoded}">')
+
+
 def optimize_page(path, manifest):
     html = path.read_text(encoding="utf-8")
     # Unwrap our own generated pictures before rebuilding the responsive sources.
@@ -358,7 +382,7 @@ def optimize_page(path, manifest):
             placeholder = (f"data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20"
                            f"viewBox='0%200%20{preview['width']}%20{preview['height']}'/%3E")
             gate = ('<source data-wait media="(scripting: enabled)" '
-                    f'srcset="{placeholder}">') if index else ""
+                    f'srcset="{placeholder}">') if index else inline_lead(entry["variants"])
             markup = (f'<picture data-journal>{gate}<source media="(max-width: 480px)" '
                       f'srcset="{escape(preview["path"])}">{markup}</picture>')
         replacements.append((image["start"], image["end"], markup))

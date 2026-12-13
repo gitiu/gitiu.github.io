@@ -7,12 +7,21 @@ from html import escape, unescape
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
+from rcssmin import cssmin
+from rjsmin import jsmin
+
 HERE = Path(__file__).resolve().parent
 SIZES = "(max-width: 800px) calc(100vw - 40px), 760px"
 
 
 def asset(name):
-    return (HERE / name).read_text(encoding="utf-8").strip()
+    text = (HERE / name).read_text(encoding="utf-8").strip()
+    # Compact only template assets, never article code or user-supplied markup.
+    if name.endswith(".css"):
+        return cssmin(text)
+    if name.endswith(".js"):
+        return jsmin(text)
+    return text
 
 
 def brand():

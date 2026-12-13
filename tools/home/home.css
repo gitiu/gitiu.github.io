@@ -2,8 +2,9 @@ body {max-width:1136px}
 main {display:grid;grid-template-columns:minmax(0,1fr) 29%;column-gap:6%;align-items:start}
 .cover {container-type:inline-size;grid-column:1/-1;position:relative;isolation:isolate;overflow:hidden;margin:28px 0 40px;background:var(--paper);border-radius:4px;display:flex;align-items:center;aspect-ratio:1064/344;width:100%}
 .intro {margin-left:5.5%;position:relative}
-h1 {font:400 min(6.6vw,77px)/1.28 "ZCOOL XiaoWei",var(--serif);font-size:6.95cqw;letter-spacing:.045em}
-h1 span {margin-left:-.21em}
+h1 {font:400 min(6.6vw,77px)/1.28 var(--serif);font-size:6.95cqw;letter-spacing:.045em}
+.slogan-text {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.autograph {display:block;width:7.6em;height:auto}
 .stats {display:flex;align-items:center;margin:clamp(16px,2.3vw,30px) 0 0 4px}
 .stats a,.stats time {font:13px/1.2 var(--serif);color:var(--muted);letter-spacing:.07em}
 .stats a:hover {color:var(--accent)}
@@ -34,6 +35,8 @@ time,.gitiu-label-date {font:13px system-ui;letter-spacing:.04em;color:var(--mut
   .veil {stop-opacity:.51}
   .lake {inset:auto 0 0 auto;width:170%;height:auto;mask-image:linear-gradient(transparent,#000 19%)}
   h1 {font-size:10.5vw;font-size:12.35cqw}
+  .autograph {width:7.2em}
+  .autograph .ink {stroke-width:19}
   .stats {margin:3.5vw 0 0 2px}
   .stats a,.stats time {font-size:12px}
   .stats b {font-size:clamp(17px,4.8vw,23px);margin:0}

@@ -122,7 +122,7 @@ def reading(source, kind, post, scripts, styles, issue):
         body = body.replace('sizes="(max-width: 760px) calc(100vw - 36px), 900px"', f'sizes="{SIZES}"')
         styles.append(asset("viewer.css"))
         scripts.append(asset("photos.js"))
-        extras += '<script defer src="/plugins/lightbox.js?v=20260910m"></script>'
+        extras += '<script defer src="/plugins/lightbox.js?v=20261214"></script>'
     if '<pre' in body:
         scripts.append(asset("copy.js"))
     if 'MathJax =' in source:
@@ -228,7 +228,7 @@ def build_cache(docs):
     routes = ["/", "/tag.html", "/talk.html", "/link.html", "/about.html", "/pages/talk.html"]
     routes += ["/" + p.name for p in sorted(docs.glob("page[0-9]*.html"))]
     routes += ["/post/" + p.name for p in sorted((docs / "post").glob("*.html"))]
-    assets = ["/journal-nav.js", "/logos/mark.svg", "/plugins/lightbox.js?v=20260910m"]
+    assets = ["/journal-nav.js", "/logos/mark.svg", "/plugins/lightbox.js?v=20261214"]
     assets += ["/logos/" + p.name for p in sorted((docs / "logos").glob("gitiu-*.svg"))]
     (docs / "journal-nav.js").write_bytes((docs.parent / "static/journal-nav.js").read_bytes())
     (docs / "logos/mark.svg").write_bytes((docs.parent / "static/logos/mark.svg").read_bytes())

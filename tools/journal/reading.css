@@ -36,8 +36,22 @@ pre {overflow:auto;padding:18px;margin:0 0 22px}
 #comments {width:100%}
 .gitiu-about-page .markdown-body {margin-top:0}
 @media(max-width:700px){
-  .markdown-body {font-size:17px;padding-top:24px}
-  .byline {margin-top:-8px;font-size:13px;gap:10px}
-  .byline a {padding-left:10px}
-  .gitiu-post-page:not(.gitiu-about-page,.gitiu-link-page) .ridge {width:21%}
+  body:not(.gitiu-link-page) {min-height:100svh}
+  .markdown-body {font-size:17px;line-height:1.9;letter-spacing:.015em;padding-top:22px;margin-top:14px}
+  .markdown-body :is(ul,ol) {padding-inline-start:1.45em}
+  .markdown-body blockquote {padding-left:14px}
+  .markdown-body :is(pre,table) {overscroll-behavior-x:contain}
+  .markdown-body pre {padding:12px}
+  .byline {margin-top:-10px;font-size:13px;gap:8px;flex-wrap:wrap;min-height:44px}
+  .byline:has(+.contents) {padding-right:68px}
+  .byline a {display:flex;align-items:center;min-height:44px;min-width:44px;padding-left:8px;border:0}
+  .byline a::before {content:"";height:16px;border-left:1px solid var(--line);margin-right:10px}
+  .contents {top:-44px}
+  #chapters {padding:6px 14px;max-height:50dvh;overscroll-behavior:contain}
+  #chapters a {min-height:44px;padding:10px 4px}
+  #chapters a+a {border-top:1px solid var(--line)}
+  .discussion {gap:4px 12px}
+  #comment-status {line-height:1.8}
+  .gitiu-post-page:not(.gitiu-about-page,.gitiu-link-page) .heading {position:relative}
+  .gitiu-post-page:not(.gitiu-about-page,.gitiu-link-page) .ridge {position:absolute;right:0;top:18px;width:min(24%,90px)}
 }

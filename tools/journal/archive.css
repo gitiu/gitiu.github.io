@@ -15,10 +15,17 @@ small {color:var(--muted);font:13px system-ui}
 time {color:var(--muted);font:15px Georgia;letter-spacing:.05em}
 .listTitle {flex:1;font:600 19px/1.6 var(--serif)}
 @media(max-width:700px){
+ input {font-size:16px;padding:8px 10px}
+ input::placeholder {color:var(--muted);opacity:1}
+ .gitiu-archive-search:focus-within {border-color:var(--accent)}
+ .gitiu-archive-search input:focus {outline:none}
+ .filters {margin:10px 0 16px;gap:6px}
  .archive-group:not([hidden]) {display:block;padding:10px 0}
  .gitiu-archive-year {font-size:26px}
- #taglabel {gap:0}
- #taglabel button {padding:0 9px}
+ #taglabel {gap:2px;width:100%}
+ #taglabel button {flex:1 0 auto;min-width:44px;padding:0 4px}
+ #taglabel button[aria-pressed=true] {background:var(--ink);color:var(--paper)}
+ #taglabel button[aria-pressed=true] small {color:inherit}
  .SideNav-item {gap:12px}
  .listTitle {font-size:17px}
  .SideNav-item small {font-size:12px;max-width:20%}

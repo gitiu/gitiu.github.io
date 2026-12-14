@@ -3,7 +3,8 @@
 .postTitle {font:700 clamp(30px,4vw,44px)/1.4 var(--serif);letter-spacing:.06em;margin-top:8px;text-wrap:balance}
 .ridge {width:24%;flex:none;clip-path:inset(0 0 6% round 0 0 4px 4px)}
 @media(max-width:700px){
-  .heading {padding:32px 0 24px;gap:8px}
+  .heading {padding:24px 0 20px;gap:8px}
+  .postTitle {font-size:clamp(25px,7.4vw,32px);letter-spacing:.035em;line-height:1.35}
   .heading span {font-size:15px}
   .ridge {width:31%}
 }

@@ -13,11 +13,21 @@ button {background:none;border:0}
 #theme svg {width:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
 #footer {margin-top:24px;padding:22px 0 8px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:center}
 @media(max-width:700px){
-  body {padding:14px 20px 20px}
-  #header {padding-bottom:10px}
-  #header nav {font-size:14px;gap:clamp(9px,3vw,18px)}
-  #buttonHome .gitiu-brand-logo {width:22vw;height:auto}
-  #theme {margin:0 -9px 0 -6px}
+  html {scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+  body {padding:6px min(20px,5vw) calc(20px + env(safe-area-inset-bottom))}
+  #header {position:sticky;top:0;z-index:5;padding:7px 0;background:var(--page-bg)}
+  #header.tucked:not(:has(:focus-visible)) {transform:translateY(-110%)}
+  #header a,#header button {border-radius:8px}
+  #header nav {font-size:14px;gap:clamp(0px,calc(6vw - 19px),14px);margin-right:-8px}
+  #header nav a {min-width:44px;justify-items:center}
+  #buttonHome .gitiu-brand-logo {width:min(22vw,104px);height:auto}
+  #theme {flex:none;margin:0}
+  #theme svg {display:block;margin:auto}
+  :is(a,button,summary) {touch-action:manipulation;-webkit-tap-highlight-color:rgba(182,126,84,.16)}
+  :is(a,button,summary):active {opacity:.76}
   #footer {line-height:2}
+}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+  #header {transition:transform .18s ease-out}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none}}

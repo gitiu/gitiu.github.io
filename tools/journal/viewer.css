@@ -51,3 +51,8 @@ dialog.gitiu-viewer::backdrop { background: #17191d; }
 @media(prefers-reduced-motion: reduce) { .gitiu-viewer :is(button,a) { transition: none; } }
 
 html.gitiu-viewing { scrollbar-gutter: auto; }
+@media(max-height:500px) and (orientation:landscape){
+  .gitiu-viewer .gv-header {padding:4px max(12px,env(safe-area-inset-right)) 4px max(12px,env(safe-area-inset-left))}
+  .gv-footer {display:none}
+  .gitiu-viewer .gv-stage {grid-row:2/-1}
+}

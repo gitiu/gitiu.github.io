@@ -39,11 +39,14 @@ time,.gitiu-label-date {font:13px system-ui;letter-spacing:.04em;color:var(--mut
   .autograph {width:7.2em}
   .autograph .ink {stroke-width:19}
   .stats {margin-top:3.5vw}
+  .stats a::after {content:"";position:absolute;inset:50% -4px auto;height:44px;transform:translateY(-50%)}
   .stats a,.stats time {font-size:12px}
   .stats b {font-size:clamp(17px,4.8vw,23px);margin:0}
   .stats :is(a,time)+* {padding-left:11px;margin-left:11px}
   .gitiu-post-item {display:block;padding:17px 0}
-  .gitiu-post-item p {margin:6px 0}
+  .gitiu-post-item p {margin:6px 0 10px;font-size:15px;line-height:1.75;text-wrap:pretty}
+  .gitiu-post-item h2 {text-wrap:balance}
+  .extras a {min-height:44px}
   .gitiu-post-meta {flex-direction:row-reverse;justify-content:flex-end;gap:12px}
   aside {margin-top:26px}
   .gitiu-quick-card p {margin:16px 0 8px;font-size:21px}

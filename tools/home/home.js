@@ -32,6 +32,19 @@ const today = new Date();
 document.querySelector('#copyrightYear').textContent = today.getFullYear();
 window.__gitiuBentoReady = 'journal';
 
+// Keep the reading area clear until the reader scrolls back towards the menu.
+const mobileMenu = matchMedia('(max-width:700px)');
+const masthead = document.querySelector('#header');
+let lastScroll = 0;
+function updateMenu() {
+  if (!mobileMenu.matches) return;
+  const y = Math.max(0, scrollY);
+  if (y > 64 && Math.abs(y - lastScroll) < 14) return;
+  masthead.classList.toggle('tucked', y > 64 && y > lastScroll);
+  lastScroll = y;
+}
+addEventListener('scroll', updateMenu, {passive:true});
+
 // Start after the first paint, even if images or a comment frame are still loading.
 if ('serviceWorker' in navigator) {
   requestAnimationFrame(() => requestAnimationFrame(() => import('/journal-nav.js').catch(() => {})));

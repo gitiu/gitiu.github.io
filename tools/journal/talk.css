@@ -11,6 +11,9 @@ h3 {font:700 22px/1.5 var(--serif);margin:0 0 8px}
  .gitiu-talk-year {display:block}
  .gitiu-year-heading {font-size:26px;margin-bottom:18px}
  .gitiu-year-heading span {display:inline;margin-left:14px}
- .gitiu-talk-item {gap:14px}
+ .gitiu-talk-item {gap:12px;position:relative}
+ .gitiu-talk-arrow {position:absolute;right:0}
+ .gitiu-talk-body p {font-size:16px;line-height:1.8}
+ .gitiu-talk-body h3 {padding-right:24px}
  h3 {font-size:19px}
 }

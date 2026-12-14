@@ -191,6 +191,7 @@
       if (this.pointers.size || !this.start) return;
       const dx = event.clientX - this.start.x, dy = event.clientY - this.start.y;
       if (!this.pinching && this.scale === 1 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.3) this.select(this.index + (dx < 0 ? 1 : -1));
+      else if (!this.pinching && event.pointerType === 'touch' && this.scale === 1 && dy > 90 && dy > Math.abs(dx) * 1.5) this.close();
       else if (!this.pinching && this.start.blank && Math.hypot(dx, dy) < 4) this.close();
       this.start = null;
     }

@@ -63,14 +63,11 @@ if (comments) {
     container.replaceChildren(script);
   }
   comments.addEventListener('click', loadComments);
-  // On longer pages fetch before the reader reaches the end. Don't compete with first paint.
+  // Start near the discussion without waiting for images or the window load event.
   if (!navigator.connection?.saveData && 'IntersectionObserver' in window) {
-    window.addEventListener('load', () => setTimeout(() => {
-      if (started) return;
-      observer = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting && !started) loadComments();
-      }, {rootMargin:'480px 0px'});
-      observer.observe(comments);
-    }, 1200), {once:true});
+    observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !started) loadComments();
+    }, {rootMargin:'1800px 0px'});
+    observer.observe(comments);
   }
 }

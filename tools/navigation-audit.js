@@ -13,7 +13,9 @@ async page => {
         Object.defineProperty(navigator.connection, 'saveData', {get: () => true});
       });
       await tab.goto(origin + '/');
-      const article = await tab.locator('.gitiu-post-item').first().evaluate(link => link.pathname);
+      const articles = await tab.locator('.gitiu-post-item').evaluateAll(links =>
+        links.slice(0, navigator.connection?.effectiveType === '3g' ? 1 : 4).map(link => link.pathname));
+      const article = articles[0];
       await tab.waitForFunction(() => !!navigator.serviceWorker.controller);
       const cached = async path => {
         const deadline = Date.now() + 8000;
@@ -33,12 +35,12 @@ async page => {
       };
       if (saveData) {
         await tab.waitForTimeout(1600);
-        if (await tab.evaluate(async () => !!await caches.match('/tag.html')))
-          throw Error('Preloaded archive in data saver mode');
+        if (await tab.evaluate(async paths => (await Promise.all(paths.map(path => caches.match(path)))).some(Boolean),
+          ['/tag.html', ...articles])) throw Error('Preloaded pages in data saver mode');
         results.push({saveData, skippedPreload:true});
         continue;
       }
-      await Promise.all(['/', '/tag.html', article, '/talk.html'].map(cached));
+      await Promise.all(['/', '/tag.html', ...articles, '/talk.html'].map(cached));
       await tab.locator('#header a[href="/about.html"]').hover();
       await cached('/about.html');
       await tab.locator('#header a[href="/link.html"]').focus();

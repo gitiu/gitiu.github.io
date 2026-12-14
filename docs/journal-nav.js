@@ -33,12 +33,20 @@
     warm(document.querySelector('img.gitiu-brand-logo')?.getAttribute('src'), true);
     warm('/logos/mark.svg', true);
   }
-  const next = document.querySelector('.gitiu-post-item,.SideNav-item,.gitiu-talk-item');
-  const candidates = current === '/' ? ['/tag.html', next?.pathname, '/talk.html'] :
-    ['/', current === '/tag.html' || current === '/talk.html' ? next?.pathname : '/tag.html'];
+  // Fetch only documents, two at a time. Keep the smaller budget on 3G.
+  const slow = connection?.effectiveType === '3g';
+  const links = [...document.querySelectorAll('.gitiu-post-item,.SideNav-item,.gitiu-talk-item')]
+    .filter(a => a.origin === location.origin && !a.hidden && a.getClientRects().length)
+    .slice(0, slow ? 1 : 4);
+  const candidates = new Set([current === '/' ? '/tag.html' : '/', links[0]?.pathname,
+    current === '/' ? '/talk.html' : '/tag.html', ...links.slice(1).map(a => a.pathname)]);
+  let count = 0;
   for (const path of candidates) {
-    await new Promise(resolve => setTimeout(resolve, 300));
+    if (!path || path === current || sent.has(path)) continue;
+    if (slow || (count && count % 2 === 0))
+      await new Promise(resolve => setTimeout(resolve, 300));
     if (document.hidden || limited()) break;
     warm(path);
+    count++;
   }
 })().catch(() => { /* Storage disabled or registration unavailable: use normal navigation. */ });

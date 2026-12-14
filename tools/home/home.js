@@ -32,6 +32,7 @@ const today = new Date();
 document.querySelector('#copyrightYear').textContent = today.getFullYear();
 window.__gitiuBentoReady = 'journal';
 
-if ('serviceWorker' in navigator) addEventListener('load', () => {
+// Start after the first paint, even if images or a comment frame are still loading.
+if ('serviceWorker' in navigator) {
   requestAnimationFrame(() => requestAnimationFrame(() => import('/journal-nav.js').catch(() => {})));
-}, {once:true});
+}
